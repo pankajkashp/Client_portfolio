@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Projects",
+  "type": "object",
+  "required": ["projects"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "category", "year", "role", "tools", "client", "summary", "result", "aspect", "durationSec", "poster", "preview", "bunnyVideoId", "featured", "order", "placeholder"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "category": { "enum": ["edits-reels", "ai-video", "motion-graphics", "ads-brand", "short-film"] },
+          "year": { "type": "integer", "minimum": 2000, "maximum": 2100 },
+          "role": { "type": "string" },
+          "tools": { "type": "array", "items": { "type": "string" } },
+          "client": { "type": ["string", "null"] },
+          "summary": { "type": "string" },
+          "result": { "type": ["string", "null"] },
+          "aspect": { "enum": ["16:9", "9:16", "1:1"] },
+          "durationSec": { "type": "integer", "minimum": 1 },
+          "poster": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["w640", "w1280", "alt"],
+            "properties": {
+              "w640": { "type": "string" },
+              "w1280": { "type": "string" },
+              "alt": { "type": "string", "minLength": 1 }
+            }
+          },
+          "preview": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mp4", "webm"],
+            "properties": {
+              "mp4": { "type": "string" },
+              "webm": { "type": "string" }
+            }
+          },
+          "bunnyVideoId": { "type": "string" },
+          "featured": { "type": "boolean" },
+          "order": { "type": "integer", "minimum": 1 },
+          "placeholder": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "clients": [
+    { "id": "client-01", "name": "Client 01", "country": "US", "work": "Ads", "logo": null, "placeholder": true },
+    { "id": "client-02", "name": "Client 02", "country": "IN", "work": "Reels", "logo": null, "placeholder": true },
+    { "id": "client-03", "name": "Client 03", "country": "US", "work": "AI Video", "logo": null, "placeholder": true },
+    { "id": "client-04", "name": "Client 04", "country": "IN", "work": "Brand", "logo": null, "placeholder": true },
+    { "id": "client-05", "name": "Client 05", "country": "IN", "work": "Short Film", "logo": null, "placeholder": true },
+    { "id": "client-06", "name": "Client 06", "country": "US", "work": "Motion", "logo": null, "placeholder": true },
+    { "id": "client-07", "name": "Client 07", "country": "IN", "work": "Reels", "logo": null, "placeholder": true },
+    { "id": "client-08", "name": "Client 08", "country": "US", "work": "Ads", "logo": null, "placeholder": true },
+    { "id": "client-09", "name": "Client 09", "country": "IN", "work": "Brand", "logo": null, "placeholder": true },
+    { "id": "client-10", "name": "Client 10", "country": "US", "work": "AI Video", "logo": null, "placeholder": true }
+  ],
+  "testimonials": [
+    { "id": "quote-01", "quote": "SAMPLE: client quote goes here once a real client gives written permission.", "name": "Client name", "role": "Role, company", "country": "US", "placeholder": true },
+    { "id": "quote-02", "quote": "SAMPLE: second quote, one or two sentences about the result of the edit.", "name": "Client name", "role": "Role, company", "country": "IN", "placeholder": true },
+    { "id": "quote-03", "quote": "SAMPLE: third quote, short and specific. Hidden in production until real.", "name": "Client name", "role": "Role, company", "country": "US", "placeholder": true }
+  ]
+}

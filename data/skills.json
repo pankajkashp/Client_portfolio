@@ -1,0 +1,18 @@
+{
+  "placeholder": true,
+  "steps": [
+    { "id": "brief", "title": "Brief", "text": "Goal, audience, platform, deadline. One call or one message." },
+    { "id": "assembly", "title": "Assembly", "text": "All footage in, best takes pulled, story found." },
+    { "id": "rough", "title": "Rough cut", "text": "Structure and pace. First review." },
+    { "id": "fine", "title": "Fine cut", "text": "Every frame earns its place. Second review." },
+    { "id": "grade", "title": "Grade and sound", "text": "One look, clean mix, music locked." },
+    { "id": "delivery", "title": "Delivery", "text": "Every format and size, ready to post." }
+  ],
+  "skills": [
+    { "group": "Editing", "items": ["SAMPLE: editing software", "Multicam", "Story structure"] },
+    { "group": "Color", "items": ["SAMPLE: grading software", "Look design", "Skin tones"] },
+    { "group": "Sound", "items": ["Sound design", "Dialogue cleanup", "Music edit"] },
+    { "group": "Motion", "items": ["SAMPLE: motion software", "Kinetic type", "Titles"] },
+    { "group": "AI video", "items": ["SAMPLE: AI tools list", "Prompting for shots", "Upscale and cleanup"] }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "./site.schema.json",
+  "name": "Piyush Upadhyay",
+  "tagline": "Cut to the feeling.",
+  "subline": "Video editor & AI video, working worldwide.",
+  "email": "PLACEHOLDER@example.com",
+  "whatsapp": "+917275572180",
+  "socials": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/piyush-upadhyay-8b430a403/"
+    }
+  ],
+  "stats": [
+    {
+      "id": "projects",
+      "label": "Projects delivered",
+      "value": 0,
+      "suffix": "+",
+      "placeholder": true
+    },
+    {
+      "id": "years",
+      "label": "Years cutting",
+      "value": 2,
+      "suffix": "",
+      "placeholder": false
+    },
+    {
+      "id": "countries",
+      "label": "Countries",
+      "value": 2,
+      "suffix": "",
+      "placeholder": false
+    }
+  ],
+  "bio": [
+    "I'm Piyush, a video editor and AI video maker based in Noida, India.",
+    "For two years I've cut reels, ads, motion pieces and short films for brands and creators in India and the US.",
+    "I edit for the feeling first: the pace, the sound, the one frame people remember.",
+    "I work remotely across time zones, from first brief to files ready to post."
+  ],
+  "basedIn": "Noida, India",
+  "timezone": "IST (UTC+5:30)",
+  "availability": "Available worldwide. Reply on WhatsApp, Gmail or LinkedIn.",
+  "photos": [
+    {
+      "id": "piyush-01",
+      "frame": "07A",
+      "alt": "PLACEHOLDER: portrait of Piyush Upadhyay",
+      "placeholder": true
+    },
+    {
+      "id": "piyush-02",
+      "frame": "08",
+      "alt": "PLACEHOLDER: Piyush at the edit desk",
+      "placeholder": true
+    },
+    {
+      "id": "piyush-03",
+      "frame": "09A",
+      "alt": "PLACEHOLDER: Piyush on location",
+      "placeholder": true
+    },
+    {
+      "id": "piyush-04",
+      "frame": "10",
+      "alt": "PLACEHOLDER: detail, hands on keyboard",
+      "placeholder": true
+    }
+  ],
+  "placeholder": true,
+  "clientCountries": [
+    "India",
+    "United States"
+  ],
+  "contactChannels": [
+    "whatsapp",
+    "email",
+    "linkedin"
+  ]
+}

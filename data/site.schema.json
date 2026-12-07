@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Site",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "tagline",
+    "subline",
+    "email",
+    "whatsapp",
+    "socials",
+    "stats",
+    "bio",
+    "basedIn",
+    "timezone",
+    "availability",
+    "photos",
+    "placeholder",
+    "clientCountries",
+    "contactChannels"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "subline": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "whatsapp": {
+      "type": "string",
+      "pattern": "^\\+[1-9][0-9]{6,14}$"
+    },
+    "socials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "value",
+          "suffix",
+          "placeholder"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "suffix": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "bio": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "basedIn": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "availability": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "frame",
+          "alt",
+          "placeholder"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "frame": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "placeholder": {
+      "type": "boolean"
+    },
+    "clientCountries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contactChannels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "whatsapp",
+          "email",
+          "linkedin"
+        ]
+      }
+    }
+  }
+}
