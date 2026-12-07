@@ -1,0 +1,20 @@
+{
+  "editing": {
+    "mp4": "/doors/editing.mp4",
+    "poster": "/doors/editing.webp",
+    "open": "/doors/editing-open.webp",
+    "aspect": "9:16"
+  },
+  "ai": {
+    "mp4": "/doors/ai.mp4",
+    "poster": "/doors/ai.webp",
+    "open": "/doors/ai-open.webp",
+    "aspect": "9:16"
+  },
+  "drama": {
+    "mp4": "/doors/drama.mp4",
+    "poster": "/doors/drama.webp",
+    "open": "/doors/drama-open.webp",
+    "aspect": "9:16"
+  }
+}

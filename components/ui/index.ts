@@ -14,3 +14,4 @@ export { Grain } from "./Grain";
 export { Icon } from "./Icon";
 export { Monogram } from "./Monogram";
 export { Poster } from "./Poster";
+export { SoundToggle } from "./SoundToggle";

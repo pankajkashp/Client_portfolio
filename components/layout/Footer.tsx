@@ -9,13 +9,13 @@ export const Footer = () => (
       <ul className="flex flex-wrap gap-x-8 gap-y-3">
         {site.socials.map((s) => (
           <li key={s.label}>
-            <a href={s.url} className="font-mono text-label uppercase text-paper-dim hover:text-paper" rel="noopener noreferrer" target="_blank">
+            <a href={s.url} className="inline-flex min-h-6 items-center font-mono text-label uppercase text-paper-dim hover:text-paper" rel="noopener noreferrer" target="_blank">
               {s.label}
             </a>
           </li>
         ))}
         <li>
-          <Link href="/credits" className="font-mono text-label uppercase text-paper-dim hover:text-paper">
+          <Link href="/credits" className="inline-flex min-h-6 items-center font-mono text-label uppercase text-paper-dim hover:text-paper">
             Credits
           </Link>
         </li>

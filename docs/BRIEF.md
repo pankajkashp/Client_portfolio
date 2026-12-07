@@ -73,7 +73,7 @@ Business metrics (after launch): contact form + WhatsApp clicks per 100 visits, 
 | 5 | **Licences:** GLB or texture with unclear rights | No licence row in ASSETS.md = file not allowed. CC0 preferred. CC-BY credited on /credits. Generator terms saved. |
 | 6 | **Content delays:** videos, photos, bio arrive late | Build on flagged placeholders (`placeholder: true`, "SAMPLE" tag). `STRICT_CONTENT=1` build fails until real. Content checklist in ASSETS.md §7 sent to client now. |
 | 7 | **REC red contrast** (~4.5:1 on ink) | Red only for dots, icons, 18px+ bold and the 2px playhead. Errors use icon + text, not color alone. Contrast script in Phase 2. |
-| 8 | **Preloader too long / annoying** | Min 1.8 s, max 3.0 s, tied to real load. Skip button always. sessionStorage skip on repeat. Reduced motion = 200 ms fade. Under 20 KB, removed from DOM after. |
+| 8 | **Preloader too long / annoying** | Min 1.8 s, max 3.0 s, tied to real load. Skip button always. Plays on every load (client request). Reduced motion = 200 ms fade. Under 20 KB, removed from DOM after. |
 
 ## Out of scope (MVP)
 

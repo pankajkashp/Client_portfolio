@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const categories = ["Edits / Reels", "AI Video", "Motion Graphics", "Ads / Brand", "Short Film"];
+const categories = ["Short Form", "Long Format", "Launch Videos", "Microdramas", "UGC Ads"];
 
 const slateFields = [
   { label: "Scene", value: "01" },
@@ -91,9 +91,9 @@ export default function StyleguidePage() {
         <div className="grid gap-8">
           <div className="flex flex-wrap gap-3">
             <Tag>All</Tag>
-            <Tag active>Edits / Reels</Tag>
-            <Tag>AI Video</Tag>
-            <Tag>Motion Graphics</Tag>
+            <Tag active>Short Form</Tag>
+            <Tag>Long Format</Tag>
+            <Tag>Launch Videos</Tag>
           </div>
           <div className="flex flex-wrap gap-8">
             <Label>Steel label</Label>

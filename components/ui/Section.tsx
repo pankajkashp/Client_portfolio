@@ -13,7 +13,7 @@ type SectionProps = {
 };
 
 const tones = {
-  ink: "bg-ink text-paper",
+  ink: "text-paper",
   raised: "bg-ink-raised text-paper",
   paper: "bg-paper text-ink",
 } as const;

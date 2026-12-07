@@ -1,0 +1,1 @@
+export const introScript = `try{var d=document.documentElement;var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(sessionStorage.getItem("pu-intro")==="skip"){d.dataset.intro="skip"}else{d.dataset.intro=r?"fade":"play";d.classList.add("intro-lock")}}catch(e){}`;

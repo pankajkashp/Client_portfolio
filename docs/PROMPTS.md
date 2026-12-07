@@ -98,7 +98,7 @@ Screenshot: a simple /assets-test route showing every asset loaded (posters, doo
 ```
 PHASE 5a: App shell and preloader.
 Layout, nav (desktop top bar with live timecode clock; mobile bottom bar), footer, Lenis + GSAP setup (after first paint), grain overlay, vignette, viewfinder cursor (desktop fine pointer only), skip link, focus styles, meta tags and OG, JSON-LD, sitemap, robots.
-Preloader exactly as DESIGN.md: timecode, leader sweep and 3-2-1, slate clap, flash, then hero reveal. SVG + CSS + GSAP only, 1.8 to 3.0 s tied to real load, skip button, sessionStorage skip on repeat, reduced motion fade. Sound toggle component exists but default OFF and no audio files yet.
+Preloader exactly as DESIGN.md: timecode, leader sweep and 3-2-1, slate clap, flash, then hero reveal. SVG + CSS + GSAP only, 1.8 to 3.0 s tied to real load, skip button, plays on every load, reduced motion fade. Sound toggle component exists but default OFF and no audio files yet.
 Measure first-load KB, LCP. Screenshots at 3 preloader moments + page after. Report. Stop.
 ```
 
@@ -106,6 +106,7 @@ Measure first-load KB, LCP. Screenshots at 3 preloader moments + page after. Rep
 ```
 PHASE 5b: Hero.
 LCP is the hero poster or headline, not the canvas. Headline with line mask reveal. Showreel loop behind (poster first, preview loads on idle on desktop only if saveData false). Canvas via dynamic import after idle: reel and clapperboard GLBs (stubs if not ready), cursor parallax, frameloop demand, dpr [1,1.5]. Mobile: one prop, drag to tilt, no heavy lights. Portrait in viewfinder frame with REC overlay (desktop). Fallbacks for no WebGL, reduced motion, saveData.
+Letter Portal (DESIGN.md signature effects) from hero into showreel. Props are built in code (no GLB needed).
 Measure LCP, JS gz, draw calls (gl.info). Screenshots desktop, mobile. Report. Stop.
 ```
 
@@ -121,7 +122,7 @@ Mount canvas only near viewport, dispose on unmount. Confirm only one video play
 ```
 PHASE 5d: Selected Work.
 Filter bar, grid with mixed aspect ratios, first 9 cards + "Load more". Card: poster, film brackets, hover tilt (max 6deg), intent-based preview (120 ms desktop, centered card on mobile) via video-controller. Case-study modal: custom player (no browser chrome), hls.js dynamic import on open, Bunny HLS URL from env, Safari native, scrub, mute, fullscreen, ESC, focus trap, brief/role/tools/result, related projects. URL state for open project (?p=id) so links are shareable.
-Playwright check: 0 video requests on load, exactly 1 preview request after hovering one card, never 2 playing at once. Screenshots. Report with numbers. Stop.
+Film flutter on cards (DESIGN.md signature effects). Playwright check: 0 video requests on load, exactly 1 preview request after hovering one card, never 2 playing at once. Screenshots. Report with numbers. Stop.
 ```
 
 ### 5e Timeline
@@ -136,13 +137,13 @@ Screenshots at 3 playhead positions + mobile. Report. Stop.
 ```
 PHASE 5f: About, Process, Contact.
 About: contact-sheet photo grid with frame numbers, bio, slate. Process: inverted paper band, six steps, skills as plain text columns (software names as text, no logos). Contact: "Let's roll.", WhatsApp (wa.me link from E.164), email, "Book a project" form with fields in DESIGN.md. /api/contact route handler: validation (zod), honeypot, simple rate limit, send with Resend (RESEND_API_KEY env), success state "TAKE 1 - SENT". Footer, /credits page for CC-BY items.
-Check keyboard, labels, error states without relying on color alone. Screenshots desktop and mobile. Report. Stop.
+Raw to Graded lens (DESIGN.md signature effects). Check keyboard, labels, error states without relying on color alone. Screenshots desktop and mobile. Report. Stop.
 ```
 
 ### 5g Polish
 ```
 PHASE 5g: Polish (only after 5a-5f approved).
-Light leak on hero and preloader, timecode flicker, count-up stats, marquee, door sound toggle (OFF default, small optional audio files under 100 KB each), extra prop (camera) only if budget allows, magnetic-less hover refinements, micro-interactions. Nothing here may break budgets. Remove any effect that is noticed before the work. Screenshots. Report. Stop.
+Film tunnel into Selected Work (desktop, only within budget), light leak on hero and preloader, timecode flicker, count-up stats, marquee, door sound toggle (OFF default, small optional audio files under 100 KB each), extra prop (camera) only if budget allows, magnetic-less hover refinements, micro-interactions. Nothing here may break budgets. Remove any effect that is noticed before the work. Screenshots. Report. Stop.
 ```
 
 ### 5h Final audit and deploy
@@ -177,6 +178,6 @@ Real content is ready in assets-src/. Run npm run assets, update data/projects.j
 
 ## Deploy notes
 
-- Vercel env: `NEXT_PUBLIC_BUNNY_CDN_HOST`, `NEXT_PUBLIC_BUNNY_LIBRARY_ID`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `NEXT_PUBLIC_SITE_URL`.
+- Vercel env: `NEXT_PUBLIC_BUNNY_CDN_HOST`, `NEXT_PUBLIC_BUNNY_LIBRARY_ID`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (optional, needs a verified domain), `NEXT_PUBLIC_SITE_URL`.
 - Bunny: set allowed referrers to production domain and localhost.
 - Domain: connect after the final audit passes.

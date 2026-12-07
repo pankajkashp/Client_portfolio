@@ -3,11 +3,11 @@ import { Poster } from "@/components/ui";
 import { projects } from "@/lib/content";
 
 const Sprockets = () => (
-  <div aria-hidden="true" className="flex h-5 items-center gap-4 overflow-hidden px-2 md:h-6">
-    {Array.from({ length: 80 }, (_, i) => (
-      <span key={i} className="h-2.5 w-4 shrink-0 rounded-[2px] bg-paper-dim/25 md:h-3 md:w-5" />
-    ))}
-  </div>
+  <div
+    aria-hidden="true"
+    className="h-5 bg-[length:36px_100%] bg-repeat-x md:h-6"
+    style={{ backgroundImage: "linear-gradient(90deg, transparent 8px, rgba(233,226,211,0.18) 8px, rgba(233,226,211,0.18) 26px, transparent 26px)", backgroundSize: "36px 10px", backgroundPosition: "0 center" }}
+  />
 );
 
 export const FilmStrip = ({ label = "More work" }: { label?: string }) => {

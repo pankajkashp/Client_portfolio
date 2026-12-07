@@ -20,7 +20,7 @@ Read this file fully at the start of every session. Then read the doc that match
 
 A vintage film-studio world, dark. 3D is a mix, not the whole site:
 - Hero: strongest 3D landing (props, camera depth, showreel).
-- Doors section: 5 doors, one per category. Hover or tap opens a door, preview plays inside.
+- Selected Work has 3 room doors (Editing & motion, AI video, Micro dramas). Hover opens a door, click enters the room: category chips + video grid for that room. The old 5-door 3D section and "Behind the doors" were removed (client request, 2026-12-07).
 - Every other section: same cinematic language with light depth (CSS 3D tilt, parallax, film-frame borders). No heavy canvas.
 - Timeline section behaves like a real editor timeline.
 - Work grid is the main proof. Many videos. See PERFORMANCE.md video rules.
@@ -31,7 +31,6 @@ A vintage film-studio world, dark. 3D is a mix, not the whole site:
 1. Hero (3D canvas 1)
 2. Showreel + stats
 3. Worked with (client name plates, trust strip)
-4. Doors (3D canvas 2) + "Behind the doors" services list (EDL style)
 5. Selected Work (filterable grid, case-study modal)
 6. Timeline (editor-style, monitor, playhead)
 7. From the edit bay (client words, hidden until real)
@@ -41,9 +40,12 @@ A vintage film-studio world, dark. 3D is a mix, not the whole site:
 
 Work film strips (poster-only, sprocket border) run between sections so work is visible on every scroll stop.
 
-## Categories (doors)
+## Categories (rooms)
 
-Edits/Reels, AI Video, Motion Graphics, Ads/Brand, Short Film.
+- Editing & motion: Long Form, Short Form.
+- AI video: Short Films, UGC Ads, Creator Content.
+- Micro dramas: Microdramas (own room, third door).
+(client request, 2026-12-07)
 
 ## Stack
 

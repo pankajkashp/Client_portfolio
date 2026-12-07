@@ -1,9 +1,9 @@
 {
   "services": [
-    { "category": "edits-reels", "number": "01", "title": "Edits / Reels", "formats": ["9:16", "1:1"], "length": "15–90 s", "includes": "Hook-first cuts, captions, sound design, trend-ready pacing.", "placeholder": false },
-    { "category": "ai-video", "number": "02", "title": "AI Video", "formats": ["16:9", "9:16"], "length": "15–120 s", "includes": "Generated shots cut like live action, consistent look, voice and music.", "placeholder": false },
-    { "category": "motion-graphics", "number": "03", "title": "Motion Graphics", "formats": ["16:9", "1:1"], "length": "10–60 s", "includes": "Kinetic type, titles, explainer pieces, logo animation.", "placeholder": false },
-    { "category": "ads-brand", "number": "04", "title": "Ads / Brand", "formats": ["16:9", "9:16", "1:1"], "length": "6–60 s", "includes": "Product spots, brand films, cut-downs for every platform.", "placeholder": false },
-    { "category": "short-film", "number": "05", "title": "Short Film", "formats": ["16:9"], "length": "3–20 min", "includes": "Story edit, rhythm, grade and sound to picture lock.", "placeholder": false }
+    {"category": "short-form", "number": "01", "title": "Short Form", "formats": ["9:16", "1:1"], "length": "15–90 s", "includes": "Hook in the first second, captions, sound design, pacing built for retention.", "placeholder": false},
+    {"category": "long-format", "number": "02", "title": "Long Format", "formats": ["16:9"], "length": "8–60 min", "includes": "YouTube videos, podcasts and talking heads cut tight, with b-roll, graphics and chapters.", "placeholder": false},
+    {"category": "launch-video", "number": "03", "title": "Launch Videos", "formats": ["16:9", "9:16"], "length": "30–120 s", "includes": "Product and app launches: story, motion type, UI shots and music cut to the reveal.", "placeholder": false},
+    {"category": "microdramas", "number": "04", "title": "Microdramas", "formats": ["9:16"], "length": "1–3 min episodes", "includes": "Vertical series, live action or AI, edited for cliffhangers, continuity and binge pacing.", "placeholder": false},
+    {"category": "ugc-ads", "number": "05", "title": "UGC Ads", "formats": ["9:16", "1:1"], "length": "15–60 s", "includes": "Creator-style ads for brands and content creators, cut in variants to test hooks.", "placeholder": false}
   ]
 }

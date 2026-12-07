@@ -47,3 +47,17 @@ next-env.d.ts
 *.mov
 *.webm
 .DS_Store
+*.mkv
+*.m4v
+
+# generated reports (screenshots, lighthouse)
+/reports/*.png
+/reports/*.json
+/reports/*.html
+/reports/final/
+
+# env example is safe to commit
+!.env.example
+
+# dev-only fixture media
+/public/dev-media/

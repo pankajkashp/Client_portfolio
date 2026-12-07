@@ -2,9 +2,9 @@
   "$schema": "./projects.schema.json",
   "projects": [
     {
-      "id": "sample-edits-reels-1",
-      "title": "Sample Reel One",
-      "category": "edits-reels",
+      "id": "sample-short-form-1",
+      "title": "Sample Short One",
+      "category": "short-form",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -13,28 +13,25 @@
         "Captions"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Edits / Reels project.",
+      "summary": "PLACEHOLDER: one-line summary, Short Form project.",
       "result": null,
       "aspect": "9:16",
       "durationSec": 32,
       "poster": {
-        "w640": "/posters/sample-edits-reels-1-640.webp",
-        "w1280": "/posters/sample-edits-reels-1-1280.webp",
+        "w640": "/posters/sample-short-form-1-640.webp",
+        "w1280": "/posters/sample-short-form-1-1280.webp",
         "alt": "PLACEHOLDER: still frame from Sample Reel One"
       },
-      "preview": {
-        "mp4": "/previews/sample-edits-reels-1.mp4",
-        "webm": "/previews/sample-edits-reels-1.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
+      "preview": null,
       "featured": true,
       "order": 1,
-      "placeholder": true
+      "placeholder": true,
+      "video": null
     },
     {
-      "id": "sample-edits-reels-2",
-      "title": "Sample Reel Two",
-      "category": "edits-reels",
+      "id": "sample-short-form-2",
+      "title": "Sample Short Two",
+      "category": "short-form",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -43,148 +40,133 @@
         "Captions"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Edits / Reels project.",
+      "summary": "PLACEHOLDER: one-line summary, Short Form project.",
+      "result": null,
+      "aspect": "1:1",
+      "durationSec": 48,
+      "poster": {
+        "w640": "/posters/sample-short-form-2-640.webp",
+        "w1280": "/posters/sample-short-form-2-1280.webp",
+        "alt": "PLACEHOLDER: still frame from Sample Reel Two"
+      },
+      "preview": null,
+      "featured": false,
+      "order": 2,
+      "placeholder": true,
+      "video": null
+    },
+    {
+      "id": "sample-long-format-1",
+      "title": "Sample Long Cut One",
+      "category": "long-form",
+      "year": 2025,
+      "role": "Editor",
+      "tools": [
+        "AI generation",
+        "Editing",
+        "Color"
+      ],
+      "client": null,
+      "summary": "PLACEHOLDER: one-line summary, Long Format project.",
+      "result": null,
+      "aspect": "16:9",
+      "durationSec": 1260,
+      "poster": {
+        "w640": "/posters/sample-long-format-1-640.webp",
+        "w1280": "/posters/sample-long-format-1-1280.webp",
+        "alt": "PLACEHOLDER: still frame from Sample AI Film One"
+      },
+      "preview": null,
+      "featured": true,
+      "order": 3,
+      "placeholder": true,
+      "video": null
+    },
+    {
+      "id": "sample-long-format-2",
+      "title": "Sample Long Cut Two",
+      "category": "long-form",
+      "year": 2025,
+      "role": "Editor",
+      "tools": [
+        "AI generation",
+        "Editing",
+        "Color"
+      ],
+      "client": null,
+      "summary": "PLACEHOLDER: one-line summary, Long Format project.",
+      "result": null,
+      "aspect": "16:9",
+      "durationSec": 620,
+      "poster": {
+        "w640": "/posters/sample-long-format-2-640.webp",
+        "w1280": "/posters/sample-long-format-2-1280.webp",
+        "alt": "PLACEHOLDER: still frame from Sample AI Spot Two"
+      },
+      "preview": null,
+      "featured": false,
+      "order": 4,
+      "placeholder": true,
+      "video": null
+    },
+    {
+      "id": "sample-launch-video-1",
+      "title": "Sample Short Film One",
+      "category": "short-films",
+      "year": 2025,
+      "role": "Editor",
+      "tools": [
+        "Motion design",
+        "Typography",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "PLACEHOLDER: one-line summary, Launch Videos project.",
+      "result": null,
+      "aspect": "16:9",
+      "durationSec": 75,
+      "poster": {
+        "w640": "/posters/sample-launch-video-1-640.webp",
+        "w1280": "/posters/sample-launch-video-1-1280.webp",
+        "alt": "PLACEHOLDER: still frame from Sample Motion One"
+      },
+      "preview": null,
+      "featured": true,
+      "order": 5,
+      "placeholder": true,
+      "video": null
+    },
+    {
+      "id": "sample-launch-video-2",
+      "title": "Sample Short Film Two",
+      "category": "short-films",
+      "year": 2025,
+      "role": "Editor",
+      "tools": [
+        "Motion design",
+        "Typography",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "PLACEHOLDER: one-line summary, Launch Videos project.",
       "result": null,
       "aspect": "9:16",
       "durationSec": 45,
       "poster": {
-        "w640": "/posters/sample-edits-reels-2-640.webp",
-        "w1280": "/posters/sample-edits-reels-2-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Reel Two"
-      },
-      "preview": {
-        "mp4": "/previews/sample-edits-reels-2.mp4",
-        "webm": "/previews/sample-edits-reels-2.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
-      "featured": false,
-      "order": 2,
-      "placeholder": true
-    },
-    {
-      "id": "sample-ai-video-1",
-      "title": "Sample AI Film One",
-      "category": "ai-video",
-      "year": 2025,
-      "role": "Editor",
-      "tools": [
-        "AI generation",
-        "Editing",
-        "Color"
-      ],
-      "client": null,
-      "summary": "PLACEHOLDER: one-line summary, AI Video project.",
-      "result": null,
-      "aspect": "16:9",
-      "durationSec": 60,
-      "poster": {
-        "w640": "/posters/sample-ai-video-1-640.webp",
-        "w1280": "/posters/sample-ai-video-1-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample AI Film One"
-      },
-      "preview": {
-        "mp4": "/previews/sample-ai-video-1.mp4",
-        "webm": "/previews/sample-ai-video-1.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
-      "featured": true,
-      "order": 3,
-      "placeholder": true
-    },
-    {
-      "id": "sample-ai-video-2",
-      "title": "Sample AI Spot Two",
-      "category": "ai-video",
-      "year": 2025,
-      "role": "Editor",
-      "tools": [
-        "AI generation",
-        "Editing",
-        "Color"
-      ],
-      "client": null,
-      "summary": "PLACEHOLDER: one-line summary, AI Video project.",
-      "result": null,
-      "aspect": "1:1",
-      "durationSec": 28,
-      "poster": {
-        "w640": "/posters/sample-ai-video-2-640.webp",
-        "w1280": "/posters/sample-ai-video-2-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample AI Spot Two"
-      },
-      "preview": {
-        "mp4": "/previews/sample-ai-video-2.mp4",
-        "webm": "/previews/sample-ai-video-2.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
-      "featured": false,
-      "order": 4,
-      "placeholder": true
-    },
-    {
-      "id": "sample-motion-graphics-1",
-      "title": "Sample Motion One",
-      "category": "motion-graphics",
-      "year": 2025,
-      "role": "Editor",
-      "tools": [
-        "Motion design",
-        "Typography",
-        "Sound design"
-      ],
-      "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Motion Graphics project.",
-      "result": null,
-      "aspect": "16:9",
-      "durationSec": 24,
-      "poster": {
-        "w640": "/posters/sample-motion-graphics-1-640.webp",
-        "w1280": "/posters/sample-motion-graphics-1-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Motion One"
-      },
-      "preview": {
-        "mp4": "/previews/sample-motion-graphics-1.mp4",
-        "webm": "/previews/sample-motion-graphics-1.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
-      "featured": true,
-      "order": 5,
-      "placeholder": true
-    },
-    {
-      "id": "sample-motion-graphics-2",
-      "title": "Sample Motion Two",
-      "category": "motion-graphics",
-      "year": 2025,
-      "role": "Editor",
-      "tools": [
-        "Motion design",
-        "Typography",
-        "Sound design"
-      ],
-      "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Motion Graphics project.",
-      "result": null,
-      "aspect": "1:1",
-      "durationSec": 18,
-      "poster": {
-        "w640": "/posters/sample-motion-graphics-2-640.webp",
-        "w1280": "/posters/sample-motion-graphics-2-1280.webp",
+        "w640": "/posters/sample-launch-video-2-640.webp",
+        "w1280": "/posters/sample-launch-video-2-1280.webp",
         "alt": "PLACEHOLDER: still frame from Sample Motion Two"
       },
-      "preview": {
-        "mp4": "/previews/sample-motion-graphics-2.mp4",
-        "webm": "/previews/sample-motion-graphics-2.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
+      "preview": null,
       "featured": false,
       "order": 6,
-      "placeholder": true
+      "placeholder": true,
+      "video": null
     },
     {
-      "id": "sample-ads-brand-1",
-      "title": "Sample Brand Spot One",
-      "category": "ads-brand",
+      "id": "sample-microdramas-1",
+      "title": "Sample Episode One",
+      "category": "microdramas",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -193,58 +175,52 @@
         "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Ads / Brand project.",
-      "result": null,
-      "aspect": "16:9",
-      "durationSec": 30,
-      "poster": {
-        "w640": "/posters/sample-ads-brand-1-640.webp",
-        "w1280": "/posters/sample-ads-brand-1-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Brand Spot One"
-      },
-      "preview": {
-        "mp4": "/previews/sample-ads-brand-1.mp4",
-        "webm": "/previews/sample-ads-brand-1.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
-      "featured": true,
-      "order": 7,
-      "placeholder": true
-    },
-    {
-      "id": "sample-ads-brand-2",
-      "title": "Sample Product Ad Two",
-      "category": "ads-brand",
-      "year": 2025,
-      "role": "Editor",
-      "tools": [
-        "Editing",
-        "Color",
-        "Sound design"
-      ],
-      "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Ads / Brand project.",
+      "summary": "PLACEHOLDER: one-line summary, Microdramas project.",
       "result": null,
       "aspect": "9:16",
-      "durationSec": 20,
+      "durationSec": 110,
       "poster": {
-        "w640": "/posters/sample-ads-brand-2-640.webp",
-        "w1280": "/posters/sample-ads-brand-2-1280.webp",
+        "w640": "/posters/sample-microdramas-1-640.webp",
+        "w1280": "/posters/sample-microdramas-1-1280.webp",
+        "alt": "PLACEHOLDER: still frame from Sample Brand Spot One"
+      },
+      "preview": null,
+      "featured": true,
+      "order": 7,
+      "placeholder": true,
+      "video": null
+    },
+    {
+      "id": "sample-microdramas-2",
+      "title": "Sample Episode Two",
+      "category": "microdramas",
+      "year": 2025,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Color",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "PLACEHOLDER: one-line summary, Microdramas project.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 95,
+      "poster": {
+        "w640": "/posters/sample-microdramas-2-640.webp",
+        "w1280": "/posters/sample-microdramas-2-1280.webp",
         "alt": "PLACEHOLDER: still frame from Sample Product Ad Two"
       },
-      "preview": {
-        "mp4": "/previews/sample-ads-brand-2.mp4",
-        "webm": "/previews/sample-ads-brand-2.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
+      "preview": null,
       "featured": false,
       "order": 8,
-      "placeholder": true
+      "placeholder": true,
+      "video": null
     },
     {
-      "id": "sample-short-film-1",
-      "title": "Sample Short Film One",
-      "category": "short-film",
+      "id": "sample-ugc-ads-1",
+      "title": "Sample UGC Ad One",
+      "category": "ugc-ads",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -253,28 +229,25 @@
         "Sound mix"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Short Film project.",
+      "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
       "result": null,
-      "aspect": "16:9",
-      "durationSec": 540,
+      "aspect": "9:16",
+      "durationSec": 30,
       "poster": {
-        "w640": "/posters/sample-short-film-1-640.webp",
-        "w1280": "/posters/sample-short-film-1-1280.webp",
+        "w640": "/posters/sample-ugc-ads-1-640.webp",
+        "w1280": "/posters/sample-ugc-ads-1-1280.webp",
         "alt": "PLACEHOLDER: still frame from Sample Short Film One"
       },
-      "preview": {
-        "mp4": "/previews/sample-short-film-1.mp4",
-        "webm": "/previews/sample-short-film-1.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
+      "preview": null,
       "featured": true,
       "order": 9,
-      "placeholder": true
+      "placeholder": true,
+      "video": null
     },
     {
-      "id": "sample-short-film-2",
-      "title": "Sample Short Film Two",
-      "category": "short-film",
+      "id": "sample-ugc-ads-2",
+      "title": "Sample UGC Ad Two",
+      "category": "ugc-ads",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -283,23 +256,74 @@
         "Sound mix"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Short Film project.",
+      "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
       "result": null,
-      "aspect": "16:9",
-      "durationSec": 300,
+      "aspect": "1:1",
+      "durationSec": 24,
       "poster": {
-        "w640": "/posters/sample-short-film-2-640.webp",
-        "w1280": "/posters/sample-short-film-2-1280.webp",
+        "w640": "/posters/sample-ugc-ads-2-640.webp",
+        "w1280": "/posters/sample-ugc-ads-2-1280.webp",
         "alt": "PLACEHOLDER: still frame from Sample Short Film Two"
       },
-      "preview": {
-        "mp4": "/previews/sample-short-film-2.mp4",
-        "webm": "/previews/sample-short-film-2.webm"
-      },
-      "bunnyVideoId": "PLACEHOLDER",
+      "preview": null,
       "featured": false,
       "order": 10,
-      "placeholder": true
+      "placeholder": true,
+      "video": null
+    },
+    {
+      "id": "sample-creator-1",
+      "title": "Sample Creator One",
+      "category": "creator-content",
+      "year": 2025,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Color",
+        "Sound mix"
+      ],
+      "client": null,
+      "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 30,
+      "poster": {
+        "w640": "/posters/sample-ugc-ads-1-640.webp",
+        "w1280": "/posters/sample-ugc-ads-1-1280.webp",
+        "alt": "PLACEHOLDER: still frame from Sample Short Film One"
+      },
+      "preview": null,
+      "featured": false,
+      "order": 11,
+      "placeholder": true,
+      "video": null
+    },
+    {
+      "id": "sample-creator-2",
+      "title": "Sample Creator Two",
+      "category": "creator-content",
+      "year": 2025,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Color",
+        "Sound mix"
+      ],
+      "client": null,
+      "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
+      "result": null,
+      "aspect": "1:1",
+      "durationSec": 24,
+      "poster": {
+        "w640": "/posters/sample-ugc-ads-2-640.webp",
+        "w1280": "/posters/sample-ugc-ads-2-1280.webp",
+        "alt": "PLACEHOLDER: still frame from Sample Short Film Two"
+      },
+      "preview": null,
+      "featured": false,
+      "order": 12,
+      "placeholder": true,
+      "video": null
     }
   ]
 }

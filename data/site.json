@@ -3,7 +3,7 @@
   "name": "Piyush Upadhyay",
   "tagline": "Cut to the feeling.",
   "subline": "Video editor & AI video, working worldwide.",
-  "email": "PLACEHOLDER@example.com",
+  "email": "upadhyaypiyush6591@gmail.com",
   "whatsapp": "+917275572180",
   "socials": [
     {
@@ -45,27 +45,31 @@
   "availability": "Available worldwide. Reply on WhatsApp, Gmail or LinkedIn.",
   "photos": [
     {
-      "id": "piyush-01",
+      "id": "piyush-02",
       "frame": "07A",
-      "alt": "PLACEHOLDER: portrait of Piyush Upadhyay",
-      "placeholder": true
+      "alt": "Piyush Upadhyay at his edit desk, cutting a landscape film on two monitors",
+      "src": "/photos/piyush-02-1600.webp",
+      "placeholder": false
     },
     {
-      "id": "piyush-02",
+      "id": "piyush-01",
       "frame": "08",
-      "alt": "PLACEHOLDER: Piyush at the edit desk",
-      "placeholder": true
+      "alt": "Portrait of Piyush Upadhyay in a cream cable-knit sweater",
+      "src": "/photos/piyush-01-1600.webp",
+      "placeholder": false
     },
     {
       "id": "piyush-03",
       "frame": "09A",
       "alt": "PLACEHOLDER: Piyush on location",
+      "src": null,
       "placeholder": true
     },
     {
       "id": "piyush-04",
       "frame": "10",
       "alt": "PLACEHOLDER: detail, hands on keyboard",
+      "src": null,
       "placeholder": true
     }
   ],
@@ -78,5 +82,23 @@
     "whatsapp",
     "email",
     "linkedin"
-  ]
+  ],
+  "showreel": {
+    "preview": null,
+    "poster": null,
+    "videoId": null,
+    "durationSeconds": 84,
+    "placeholder": true
+  },
+  "grade": {
+    "raw": null,
+    "graded": "/photos/piyush-02-1600.webp",
+    "alt": "Piyush at his edit desk, shown flat then graded",
+    "placeholder": true
+  },
+  "heroPhoto": {
+    "src": "/photos/piyush-01-1600.webp",
+    "alt": "PLACEHOLDER: Piyush Upadhyay, hero portrait",
+    "placeholder": true
+  }
 }

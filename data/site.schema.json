@@ -18,7 +18,10 @@
     "photos",
     "placeholder",
     "clientCountries",
-    "contactChannels"
+    "contactChannels",
+    "showreel",
+    "grade",
+    "heroPhoto"
   ],
   "properties": {
     "$schema": {
@@ -117,6 +120,7 @@
           "id",
           "frame",
           "alt",
+          "src",
           "placeholder"
         ],
         "properties": {
@@ -128,6 +132,12 @@
           },
           "alt": {
             "type": "string"
+          },
+          "src": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "placeholder": {
             "type": "boolean"
@@ -152,6 +162,133 @@
           "email",
           "linkedin"
         ]
+      }
+    },
+    "showreel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preview",
+        "poster",
+        "videoId",
+        "durationSeconds",
+        "placeholder"
+      ],
+      "properties": {
+        "preview": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mp4"
+              ],
+              "properties": {
+                "mp4": {
+                  "type": "string"
+                },
+                "webm": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "poster": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "w640",
+                "w1280",
+                "alt"
+              ],
+              "properties": {
+                "w640": {
+                  "type": "string"
+                },
+                "w1280": {
+                  "type": "string"
+                },
+                "alt": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "videoId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "placeholder": {
+          "type": "boolean"
+        }
+      }
+    },
+    "grade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw",
+        "graded",
+        "alt",
+        "placeholder"
+      ],
+      "properties": {
+        "raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "graded": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alt": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "boolean"
+        }
+      }
+    },
+    "heroPhoto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "alt",
+        "placeholder"
+      ],
+      "properties": {
+        "src": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alt": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "boolean"
+        }
       }
     }
   }

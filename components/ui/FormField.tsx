@@ -58,7 +58,7 @@ export const FormField = (props: FormFieldProps) => {
   };
 
   return (
-    <div className={cn("grid gap-2", className)}>
+    <div className={cn("grid content-start gap-2", className)}>
       <label htmlFor={id} className="font-mono text-label uppercase text-steel">
         {label}
       </label>

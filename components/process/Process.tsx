@@ -1,5 +1,7 @@
 import { Container, Label } from "@/components/ui";
 import skills from "@/data/skills.json";
+import { site } from "@/lib/content";
+import { GradeLens } from "./GradeLens";
 
 export const Process = () => (
   <section id="process" aria-labelledby="process-title" className="bg-paper py-(--section-y) text-ink">
@@ -19,6 +21,18 @@ export const Process = () => (
           </li>
         ))}
       </ol>
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div className="grid content-start gap-4 lg:col-span-4">
+          <Label className="text-ink/70">Step 05 · Grade</Label>
+          <h3 className="text-h3">
+            Raw to <span className="accent">graded.</span>
+          </h3>
+          <p className="text-body text-ink/80">Footage comes in flat so nothing is lost. The grade sets the mood: warmer skin, deeper shadows, one look across every shot.</p>
+        </div>
+        <div className="lg:col-span-8">
+          <GradeLens pair={site.grade} />
+        </div>
+      </div>
       <div className="grid gap-6">
         <Label className="text-ink/70">Craft and tools</Label>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-5">

@@ -1,19 +1,90 @@
 {
   "clients": [
-    { "id": "client-01", "name": "Client 01", "country": "US", "work": "Ads", "logo": null, "placeholder": true },
-    { "id": "client-02", "name": "Client 02", "country": "IN", "work": "Reels", "logo": null, "placeholder": true },
-    { "id": "client-03", "name": "Client 03", "country": "US", "work": "AI Video", "logo": null, "placeholder": true },
-    { "id": "client-04", "name": "Client 04", "country": "IN", "work": "Brand", "logo": null, "placeholder": true },
-    { "id": "client-05", "name": "Client 05", "country": "IN", "work": "Short Film", "logo": null, "placeholder": true },
-    { "id": "client-06", "name": "Client 06", "country": "US", "work": "Motion", "logo": null, "placeholder": true },
-    { "id": "client-07", "name": "Client 07", "country": "IN", "work": "Reels", "logo": null, "placeholder": true },
-    { "id": "client-08", "name": "Client 08", "country": "US", "work": "Ads", "logo": null, "placeholder": true },
-    { "id": "client-09", "name": "Client 09", "country": "IN", "work": "Brand", "logo": null, "placeholder": true },
-    { "id": "client-10", "name": "Client 10", "country": "US", "work": "AI Video", "logo": null, "placeholder": true }
+    {
+      "id": "foxelli-group",
+      "name": "Foxelli Group",
+      "country": "",
+      "work": "",
+      "logo": null,
+      "placeholder": false
+    },
+    {
+      "id": "incubator-lab-ai",
+      "name": "Incubator Lab AI",
+      "country": "",
+      "work": "",
+      "logo": null,
+      "placeholder": false
+    },
+    {
+      "id": "frnd",
+      "name": "Frnd",
+      "country": "",
+      "work": "",
+      "logo": null,
+      "placeholder": false
+    }
   ],
   "testimonials": [
-    { "id": "quote-01", "quote": "SAMPLE: client quote goes here once a real client gives written permission.", "name": "Client name", "role": "Role, company", "country": "US", "placeholder": true },
-    { "id": "quote-02", "quote": "SAMPLE: second quote, one or two sentences about the result of the edit.", "name": "Client name", "role": "Role, company", "country": "IN", "placeholder": true },
-    { "id": "quote-03", "quote": "SAMPLE: third quote, short and specific. Hidden in production until real.", "name": "Client name", "role": "Role, company", "country": "US", "placeholder": true }
+    {
+      "id": "quote-01",
+      "quote": "SAMPLE: The longest review goes here, two or three sentences on how the edit changed the result, in the client's own words.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "country": "US",
+      "rating": 5,
+      "project": null,
+      "url": null,
+      "placeholder": true
+    },
+    {
+      "id": "quote-02",
+      "quote": "SAMPLE: A short line about speed, communication or taste.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "country": "IN",
+      "rating": 5,
+      "project": null,
+      "url": null,
+      "placeholder": true
+    },
+    {
+      "id": "quote-03",
+      "quote": "SAMPLE: A short line about the numbers after the video went live.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "country": "US",
+      "rating": 5,
+      "project": null,
+      "url": null,
+      "placeholder": true
+    },
+    {
+      "id": "quote-04",
+      "quote": "SAMPLE: A line about turnaround time and how revisions were handled.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "country": "UK",
+      "rating": 5,
+      "project": null,
+      "url": null,
+      "placeholder": true
+    },
+    {
+      "id": "quote-05",
+      "quote": "SAMPLE: A line about the hook, pacing or why they came back for the next project.",
+      "name": "Client name",
+      "role": "Role",
+      "company": "Company",
+      "country": "IN",
+      "rating": 5,
+      "project": null,
+      "url": null,
+      "placeholder": true
+    }
   ]
 }

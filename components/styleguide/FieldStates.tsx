@@ -1,11 +1,11 @@
 import { FormField, Label } from "@/components/ui";
 
 const projectTypes = [
-  { value: "edits-reels", label: "Edits / Reels" },
-  { value: "ai-video", label: "AI Video" },
-  { value: "motion-graphics", label: "Motion Graphics" },
-  { value: "ads-brand", label: "Ads / Brand" },
-  { value: "short-film", label: "Short Film" },
+  { value: "short-form", label: "Short Form" },
+  { value: "long-format", label: "Long Format" },
+  { value: "launch-video", label: "Launch Videos" },
+  { value: "microdramas", label: "Microdramas" },
+  { value: "ugc-ads", label: "UGC Ads" },
   { value: "other", label: "Other" },
 ];
 

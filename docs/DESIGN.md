@@ -121,6 +121,22 @@ Moves:
 - Lenis smooth scroll, lerp 0.1, disabled for reduced motion.
 - Reduced motion: no tilt, no parallax, no hinge animation (door cross-fades), reveals become 200ms opacity.
 
+### Signature effects (chosen from the reference reel, see docs/EFFECTS.md)
+- **Letter Portal (5b):** after the hero, the word FEELING fills the screen with the reel showing through the letters. Scroll zooms through the stem of the I into the reel, which becomes the Showreel section. Desktop: 220vh pinned. Mobile: 160vh, smaller zoom. Reduced motion: no pin, word then reel.
+- **Raw to Graded lens (5f):** in About/Process, a frame shown flat (LOG look). The cursor (or drag on mobile) opens a soft round lens that shows the graded frame. Needs one raw + graded frame pair from the client; placeholder uses a CSS desaturate filter on the same poster. Built (5f): `components/process/GradeLens.tsx`, data in `site.json` → `grade` (raw, graded, alt). Fine pointer: soft lens follows the cursor. Touch and reduced motion: before/after slider. "Show graded" button for keyboard.
+- **Film flutter (5d):** work cards skew up to 3deg with scroll velocity (Lenis), spring back. Off for reduced motion.
+- **Film tunnel (5g, desktop only):** a 1.2 s warp through work posters as the entry to Selected Work. Only if budgets allow. Built (5g): CSS 3D rings of 18 posters in a 150svh sticky band (`components/work/FilmTunnel.tsx`), ends on "Roll tape.". Nav links to #work skip it. Hidden on mobile and reduced motion.
+- **Polish (5g):** count-up stats (`CountUp`), `.tc-flicker` on timecodes, `.light-leak` on hero and preloader, door sounds synthesized with Web Audio in `lib/sfx.ts` (0 KB files, sound OFF by default).
+- **Gear backdrop (5d):** line-art set props (camera, lens, battery, card, mic, headphones, canister, safe-area marks, waveform, tripod, slate, monitor) behind ink sections at 11% paper / 16% brass. Generic shapes, no brands. Drifts 60px with scroll (CSS view timeline), static on reduced motion. Fewer on mobile. Code: `components/backdrop/`.
+Skipped: Gravity, Flavor Spin, Page Road, Exploded View (off-brand or over budget).
+
+### Reference notes (sudhanshu.me, structure only, nothing copied)
+- Work grid gets a format toggle, 9:16 vs 16:9, next to the category filter (5d).
+- Stats read as outcomes, not years: videos shipped, views, hook rate. Needs real numbers from Piyush.
+- Contact gets 3 short reassurance lines (reply time, invoicing currency, NDA). Only after Piyush confirms each one.
+- Process stays at 6 steps but each step names the outcome, not the tool.
+- Client plates: real names only, no logos without permission.
+
 ## 8. Cursor
 
 Desktop only, fine pointer only.
@@ -163,7 +179,7 @@ Short, dry, confident. Film vocabulary used lightly.
 ## 11. Section layouts
 
 ### Preloader (about 2.2s, min 1.8 max 3.0 tied to real load)
-Black. Timecode `00:00:00:00` and REC dot top-left. Leader circle sweep with crosshair, 3, 2, 1 flick. Slate claps with "PIYUSH UPADHYAY / CUT TO THE FEELING." White flash, hero rack-focuses into view. SVG + CSS + GSAP only. Skip on repeat visit (sessionStorage). Skip button always. Reduced motion: simple fade, sound off.
+Black. Timecode `00:00:00:00` and REC dot top-left. Leader circle sweep with crosshair, 3, 2, 1 flick. Slate claps with "PIYUSH UPADHYAY / CUT TO THE FEELING." White flash, hero rack-focuses into view. SVG + CSS + GSAP only. Plays on every full page load (client request, 2026-12-07). Skip button always. Reduced motion: simple fade, sound off.
 
 ### Hero (3D canvas 1)
 Desktop: left 7 columns headline (display-xl, mask reveal), sub-line, two CTAs ("Watch the reel", "Book a project"). Right: canvas with reel and clapperboard floating at depth, soft key light brass, cursor parallax. Behind: dimmed showreel loop (poster first). Bottom-left: scroll cue with timecode. Portrait of Piyush in a viewfinder frame with REC overlay, bottom-right.
@@ -191,6 +207,7 @@ Mobile: single column, card nearest viewport center plays preview, others poster
 ### Timeline
 Sticky section. Top: program monitor (16:9, safe-area guides, timecode). Below: ruler and tracks V1, V2, A1. Clips are projects, widths by duration. Scroll moves playhead horizontally; the clip under the playhead loads into the monitor (poster, then preview, full on click). Transport buttons and spacebar work. Keyboard: left/right arrows step clips.
 Mobile: monitor sticky at top, tracks become a vertical list of clips, tap a clip to load it. No horizontal scroll hijack.
+Built (5e): CSS sticky inside a 320svh wrapper, no GSAP pin, Lenis stays the only scroll owner. Playhead fixed at 38% of the track area, tracks slide under it. Drag on tracks, click a clip, arrows and Space all seek by scrolling the page. Clip widths: sqrt(seconds) x 28, 140 to 440 px. Monitor preview starts 350 ms after the clip settles; a tap on Play forces it even on slow networks. Reduced motion: no tall wrapper, clicks and keys move the playhead directly, no autoplay.
 
 ### From the edit bay (client words)
 2 or 3 quotes, Instrument Serif body-l, name + role + country in mono, a small slate tag "TAKE 0N". No photos of clients unless provided. Hidden entirely if no real quote with permission exists. Placeholders are marked SAMPLE and never ship.

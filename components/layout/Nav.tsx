@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button, Monogram, RecDot, TimecodeClock } from "@/components/ui";
+import { Button, Monogram, RecDot, SoundToggle, TimecodeClock } from "@/components/ui";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -8,7 +8,7 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-export const Nav = () => (
+export const Nav = ({ base = "" }: { base?: string }) => (
   <>
     <header className="fixed inset-x-0 top-0 z-40 border-b border-ink-line bg-ink/92">
       <div className="mx-auto flex h-16 max-w-(--container) items-center justify-between gap-6 px-(--gutter) md:h-18">
@@ -23,11 +23,12 @@ export const Nav = () => (
         </div>
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="font-mono text-label uppercase text-paper-dim transition-colors duration-200 hover:text-paper">
+            <Link key={l.href} href={`${base}${l.href}`} className="font-mono text-label uppercase text-paper-dim transition-colors duration-200 hover:text-paper">
               {l.label}
             </Link>
           ))}
-          <Button href="#contact">Book a project</Button>
+          <SoundToggle />
+          <Button href={`${base}#contact`}>Book a project</Button>
         </nav>
       </div>
     </header>
@@ -35,13 +36,13 @@ export const Nav = () => (
       <ul className="grid grid-cols-[1fr_1fr_1fr_1.6fr] items-stretch">
         {links.slice(0, 3).map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="grid h-14 place-content-center font-mono text-[11px] uppercase tracking-[0.08em] text-paper-dim">
+            <Link href={`${base}${l.href}`} className="grid h-14 place-content-center font-mono text-[11px] uppercase tracking-[0.08em] text-paper-dim">
               {l.label}
             </Link>
           </li>
         ))}
         <li>
-          <Link href="#contact" className="grid h-14 place-content-center bg-brass px-2 text-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink">
+          <Link href={`${base}#contact`} className="grid h-14 place-content-center bg-brass px-2 text-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink">
             Book a project
           </Link>
         </li>
