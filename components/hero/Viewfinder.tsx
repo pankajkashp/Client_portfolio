@@ -1,22 +1,14 @@
 import Image from "next/image";
-import { Grain, TimecodeClock } from "@/components/ui";
+import { Grain, LoopVideo, TimecodeClock } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import type { HeroPhoto } from "@/lib/types";
+import type { Loop } from "@/lib/types";
 
 const Corner = ({ className }: { className: string }) => <span className={cn("absolute size-7 border-paper/80", className)} />;
 
-export const Viewfinder = ({ photo, className }: { photo: HeroPhoto; className?: string }) => (
+export const Viewfinder = ({ loop, className }: { loop: Loop; className?: string }) => (
   <figure className={cn("relative overflow-hidden border border-ink-line bg-ink-raised", className)}>
-    {photo.src ? (
-      <Image
-        src={photo.src}
-        alt={photo.alt.replace(/^PLACEHOLDER:\s*/, "")}
-        fill
-        priority
-        sizes="(max-width: 767px) 100vw, 40vw"
-        className="vf-kenburns object-cover object-[50%_30%]"
-      />
-    ) : null}
+    <Image src={loop.poster} alt="Still from a micro drama cut by Piyush" fill priority sizes="(max-width: 767px) 100vw, 40vw" className="object-cover object-[50%_30%]" />
+    <LoopVideo id="hero-loop" sources={{ mp4: loop.mp4 }} className="object-[50%_30%]" />
     <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(90%_80%_at_50%_40%,transparent_45%,rgba(12,11,10,0.75)_100%)]" />
     <Grain opacity={0.1} />
     <div aria-hidden="true" className="absolute inset-0">

@@ -4,7 +4,6 @@ import { Button, Monogram, RecDot, SoundToggle, TimecodeClock } from "@/componen
 const links = [
   { href: "#work", label: "Work" },
   { href: "#timeline", label: "Timeline" },
-  { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
 

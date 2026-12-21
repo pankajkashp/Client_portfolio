@@ -1,9 +1,9 @@
 import { Section } from "@/components/ui";
-import { projects, rooms } from "@/lib/content";
-import { WorkBrowser } from "./WorkBrowser";
+import { projects } from "@/lib/content";
+import { WorkReel } from "./WorkReel";
 
 export const WorkGrid = () => (
-  <Section id="work" eyebrow={`${projects.length} films · ${rooms.length} rooms · pick a door`} title={<>Selected <span className="accent">work.</span></>}>
-    <WorkBrowser projects={projects} />
+  <Section id="work" eyebrow={`${projects.length} films · pick a type`} title={<>Selected <span className="accent">work.</span></>}>
+    <WorkReel projects={projects} />
   </Section>
 );

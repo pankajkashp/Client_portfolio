@@ -4,7 +4,7 @@
     {
       "id": "sample-short-form-1",
       "title": "Sample Short One",
-      "category": "short-form",
+      "category": "ugc",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -31,7 +31,7 @@
     {
       "id": "sample-short-form-2",
       "title": "Sample Short Two",
-      "category": "short-form",
+      "category": "ugc",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -42,7 +42,7 @@
       "client": null,
       "summary": "PLACEHOLDER: one-line summary, Short Form project.",
       "result": null,
-      "aspect": "1:1",
+      "aspect": "9:16",
       "durationSec": 48,
       "poster": {
         "w640": "/posters/sample-short-form-2-640.webp",
@@ -58,7 +58,7 @@
     {
       "id": "sample-long-format-1",
       "title": "Sample Long Cut One",
-      "category": "long-form",
+      "category": "launch",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -85,7 +85,7 @@
     {
       "id": "sample-long-format-2",
       "title": "Sample Long Cut Two",
-      "category": "long-form",
+      "category": "launch",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -112,7 +112,7 @@
     {
       "id": "sample-launch-video-1",
       "title": "Sample Short Film One",
-      "category": "short-films",
+      "category": "feature",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -139,7 +139,7 @@
     {
       "id": "sample-launch-video-2",
       "title": "Sample Short Film Two",
-      "category": "short-films",
+      "category": "feature",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -150,7 +150,7 @@
       "client": null,
       "summary": "PLACEHOLDER: one-line summary, Launch Videos project.",
       "result": null,
-      "aspect": "9:16",
+      "aspect": "16:9",
       "durationSec": 45,
       "poster": {
         "w640": "/posters/sample-launch-video-2-640.webp",
@@ -166,7 +166,7 @@
     {
       "id": "sample-microdramas-1",
       "title": "Sample Episode One",
-      "category": "microdramas",
+      "category": "microdrama",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -193,7 +193,7 @@
     {
       "id": "sample-microdramas-2",
       "title": "Sample Episode Two",
-      "category": "microdramas",
+      "category": "microdrama",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -220,7 +220,7 @@
     {
       "id": "sample-ugc-ads-1",
       "title": "Sample UGC Ad One",
-      "category": "ugc-ads",
+      "category": "ugc",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -247,7 +247,7 @@
     {
       "id": "sample-ugc-ads-2",
       "title": "Sample UGC Ad Two",
-      "category": "ugc-ads",
+      "category": "ugc",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -258,7 +258,7 @@
       "client": null,
       "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
       "result": null,
-      "aspect": "1:1",
+      "aspect": "9:16",
       "durationSec": 24,
       "poster": {
         "w640": "/posters/sample-ugc-ads-2-640.webp",
@@ -274,7 +274,7 @@
     {
       "id": "sample-creator-1",
       "title": "Sample Creator One",
-      "category": "creator-content",
+      "category": "feature",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -285,7 +285,7 @@
       "client": null,
       "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
       "result": null,
-      "aspect": "9:16",
+      "aspect": "16:9",
       "durationSec": 30,
       "poster": {
         "w640": "/posters/sample-ugc-ads-1-640.webp",
@@ -301,7 +301,7 @@
     {
       "id": "sample-creator-2",
       "title": "Sample Creator Two",
-      "category": "creator-content",
+      "category": "feature",
       "year": 2025,
       "role": "Editor",
       "tools": [
@@ -312,7 +312,7 @@
       "client": null,
       "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
       "result": null,
-      "aspect": "1:1",
+      "aspect": "16:9",
       "durationSec": 24,
       "poster": {
         "w640": "/posters/sample-ugc-ads-2-640.webp",

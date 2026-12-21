@@ -100,5 +100,15 @@
     "src": "/photos/piyush-01-1600.webp",
     "alt": "PLACEHOLDER: Piyush Upadhyay, hero portrait",
     "placeholder": true
+  },
+  "loops": {
+    "hero": {
+      "mp4": "/loops/hero.mp4",
+      "poster": "/loops/hero.webp"
+    },
+    "portal": {
+      "mp4": "/loops/portal.mp4",
+      "poster": "/loops/portal.webp"
+    }
   }
 }

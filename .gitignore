@@ -49,6 +49,7 @@ next-env.d.ts
 .DS_Store
 *.mkv
 *.m4v
+!/public/loops/*.mp4
 
 # generated reports (screenshots, lighthouse)
 /reports/*.png

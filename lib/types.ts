@@ -1,10 +1,5 @@
-export type Category = "long-form" | "short-form" | "microdramas" | "short-films" | "ugc-ads" | "creator-content";
+export type Category = "microdrama" | "ugc" | "launch" | "feature";
 
-export type Room = "editing" | "ai" | "drama";
-
-export type DoorClip = { mp4: string; poster: string; open: string; aspect: "9:16" | "16:9" };
-
-export type RoomInfo = { id: Room; number: string; title: string; accent: string; blurb: string; door: number; categories: Category[]; clip: DoorClip | null };
 
 export type Aspect = "16:9" | "9:16" | "1:1";
 
@@ -51,7 +46,10 @@ export type Site = {
   placeholder: boolean;
   showreel: Showreel;
   grade: GradePair;
+  loops: { hero: Loop; portal: Loop };
 };
+
+export type Loop = { mp4: string; poster: string };
 
 export type HeroPhoto = { src: string | null; alt: string; placeholder: boolean };
 

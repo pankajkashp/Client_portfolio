@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { About } from "@/components/about/About";
 import { Contact } from "@/components/contact/Contact";
 import { Hero } from "@/components/hero/Hero";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { PreloaderFrames } from "@/components/preloader/PreloaderFrames";
-import { Process } from "@/components/process/Process";
 import { Showreel } from "@/components/showreel/Showreel";
 import { FilmStrip } from "@/components/strip/FilmStrip";
 import { Timeline } from "@/components/timeline/Timeline";
@@ -37,8 +35,6 @@ const frames: Record<string, ReactNode> = {
   "work-modal": <WorkGrid />,
   timeline: <Timeline />,
   words: <Testimonials />,
-  about: <About />,
-  process: <Process />,
   contact: (
     <>
       <FilmStrip label="More work" />

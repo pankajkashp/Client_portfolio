@@ -2,7 +2,6 @@ import { Button, Grain, Label, Poster, Timecode } from "@/components/ui";
 import { categories, categoryLabels, clients, site } from "@/lib/content";
 import { ClapStandIn } from "./ClapStandIn";
 import { HeroChips } from "./HeroChips";
-import { HeroLoop } from "./HeroLoop";
 import { HeroStage } from "./HeroStage";
 import { ReelStandIn } from "./ReelStandIn";
 import { Viewfinder } from "./Viewfinder";
@@ -15,7 +14,6 @@ export const Hero = () => (
     <span aria-hidden="true" className="light-leak pointer-events-none absolute -inset-[10%] -z-10" />
     <div aria-hidden="true" className="absolute inset-0 -z-10 hidden md:block">
       <Poster seed={3} aspect="16:9" src={site.showreel.poster} sizes="100vw" className="!absolute inset-0 !aspect-auto size-full opacity-30" />
-      {site.showreel.preview ? <HeroLoop sources={site.showreel.preview} /> : null}
       <span className="absolute inset-0 bg-[radial-gradient(120%_90%_at_70%_40%,transparent_20%,var(--ink)_78%)]" />
       <span className="absolute inset-0 bg-[radial-gradient(40%_40%_at_82%_20%,rgba(200,150,62,0.12),transparent_70%),radial-gradient(30%_30%_at_10%_90%,rgba(229,55,45,0.06),transparent_70%)]" />
       <Grain opacity={0.08} />
@@ -67,7 +65,7 @@ export const Hero = () => (
           <span aria-hidden="true" className="absolute -right-3 -top-8 hidden font-mono text-label uppercase text-steel md:block">
             Frame 00 · A-cam
           </span>
-          <Viewfinder photo={site.heroPhoto} className="size-full" />
+          <Viewfinder loop={site.loops.hero} className="size-full" />
         </div>
         <div aria-hidden="true" className="absolute -bottom-[6%] -left-[10%] hidden h-[58%] w-[58%] md:block">
           <span className="absolute inset-x-[10%] bottom-[2%] h-6 rounded-[50%] bg-ink/80 blur-xl" />

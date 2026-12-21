@@ -1,4 +1,3 @@
-import { About } from "@/components/about/About";
 import { Backdrop } from "@/components/backdrop/Backdrop";
 import { Contact } from "@/components/contact/Contact";
 import { Hero } from "@/components/hero/Hero";
@@ -6,7 +5,6 @@ import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { Portal } from "@/components/portal/Portal";
 import { Preloader } from "@/components/preloader/Preloader";
-import { Process } from "@/components/process/Process";
 import { Showreel } from "@/components/showreel/Showreel";
 import { FilmStrip } from "@/components/strip/FilmStrip";
 import { Timeline } from "@/components/timeline/Timeline";
@@ -38,8 +36,6 @@ export default function Home() {
         <WorkGrid />
         <Timeline />
         {showWords ? <Testimonials /> : null}
-        <About />
-        <Process />
         <FilmStrip label="More work" />
         <Contact />
       </main>

@@ -21,7 +21,8 @@
     "contactChannels",
     "showreel",
     "grade",
-    "heroPhoto"
+    "heroPhoto",
+    "loops"
   ],
   "properties": {
     "$schema": {
@@ -288,6 +289,48 @@
         },
         "placeholder": {
           "type": "boolean"
+        }
+      }
+    },
+    "loops": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hero",
+        "portal"
+      ],
+      "properties": {
+        "hero": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mp4",
+            "poster"
+          ],
+          "properties": {
+            "mp4": {
+              "type": "string"
+            },
+            "poster": {
+              "type": "string"
+            }
+          }
+        },
+        "portal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mp4",
+            "poster"
+          ],
+          "properties": {
+            "mp4": {
+              "type": "string"
+            },
+            "poster": {
+              "type": "string"
+            }
+          }
         }
       }
     }

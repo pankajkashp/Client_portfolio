@@ -43,7 +43,7 @@
             "minLength": 1
           },
           "category": {
-            "enum": ["long-form", "short-form", "microdramas", "short-films", "ugc-ads", "creator-content"]
+            "enum": ["microdrama", "ugc", "launch", "feature"]
           },
           "year": {
             "type": "integer",

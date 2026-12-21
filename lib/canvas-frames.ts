@@ -16,7 +16,5 @@ export const canvasFrames: CanvasFrame[] = [
   { id: "work-modal", title: "05b · Case-study modal", threeD: "None", video: "Full video via HLS, custom controls, no browser chrome", motion: "Opens with 400 ms fade, focus trapped, Esc closes", mobile: "Player full width, details below, related in 3 columns" },
   { id: "timeline", title: "06 · Timeline", threeD: "None", video: "Monitor loads clip under playhead: poster, then preview", motion: "Scroll drives red playhead, clips light up, Space plays", mobile: "Sticky monitor, vertical clip list, tap to load, no scroll hijack" },
   { id: "words", title: "07 · From the edit bay", threeD: "None", video: "None", motion: "None", mobile: "Quotes stack. Whole section hidden until real quotes exist" },
-  { id: "about", title: "08 · About", threeD: "None", video: "None", motion: "Photos parallax max 40px", mobile: "Contact sheet first, bio and slate below" },
-  { id: "process", title: "09 · Process (paper band)", threeD: "None", video: "None", motion: "Steps reveal with line mask", mobile: "Steps as a vertical list, skills in 2 columns" },
   { id: "contact", title: "10 · Contact + footer", threeD: "None", video: "None (strip is posters)", motion: "Brass focus line on fields, success slate TAKE 1 - SENT", mobile: "Buttons full width, form one column, footer above bottom bar" },
 ];

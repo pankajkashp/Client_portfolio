@@ -26,8 +26,8 @@ const Stars = ({ value, className }: { value: number; className?: string }) => (
 );
 
 const Review = ({ t }: { t: Testimonial }) => (
-  <li className="break-inside-avoid">
-    <figure className="grid gap-6 border border-ink-line bg-ink p-6 transition-colors duration-300 hover:border-brass/50 md:p-8">
+  <li className="w-[82vw] shrink-0 snap-start md:w-auto">
+    <figure className="grid h-full content-between gap-5 border border-ink-line bg-ink p-5 transition-colors duration-300 hover:border-brass/50">
       <span className="flex items-center justify-between gap-4">
         {t.rating ? <Stars value={t.rating} /> : <span />}
         {t.url ? (
@@ -36,11 +36,11 @@ const Review = ({ t }: { t: Testimonial }) => (
           </a>
         ) : null}
       </span>
-      <blockquote className="font-serif text-[1.3rem] leading-[1.4] text-paper md:text-[1.45rem]">
-        <p className="max-w-none">“{clean(t.quote)}”</p>
+      <blockquote className="font-serif text-[1.125rem] leading-[1.4] text-paper">
+        <p className="line-clamp-5 max-w-none">“{clean(t.quote)}”</p>
       </blockquote>
-      <figcaption className="flex items-center gap-4 border-t border-ink-line pt-5">
-        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full border border-brass/60 bg-[color-mix(in_srgb,var(--brass)_14%,var(--ink))] font-display text-[1.1rem] font-extrabold text-paper">
+      <figcaption className="flex items-center gap-3 border-t border-ink-line pt-4">
+        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full border border-brass/60 bg-[color-mix(in_srgb,var(--brass)_14%,var(--ink))] font-display text-[1rem] font-extrabold text-paper">
           {initials(t.name) || "C"}
         </span>
         <span className="grid gap-1">
@@ -49,7 +49,6 @@ const Review = ({ t }: { t: Testimonial }) => (
             {t.role} · <span className="text-brass">{t.company}</span>
             {t.country ? ` · ${t.country}` : ""}
           </Label>
-          {t.project ? <Label className="text-steel">On: {t.project}</Label> : null}
         </span>
       </figcaption>
     </figure>
@@ -57,33 +56,28 @@ const Review = ({ t }: { t: Testimonial }) => (
 );
 
 export const Testimonials = () => (
-  <section id="words" aria-labelledby="words-title" className="bg-ink-raised py-(--section-y)">
-    <Container className="grid gap-12 md:gap-16">
-      <header className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-        <div className="grid gap-4">
+  <section id="words" aria-labelledby="words-title" className="bg-ink-raised py-[clamp(3.5rem,7vw,6rem)]">
+    <Container className="grid gap-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="grid gap-3">
           <Label tone="brass">Client words · unedited</Label>
-          <h2 id="words-title" className="text-h2">
+          <h2 id="words-title" className="text-h3">
             From the edit <span className="accent">bay.</span>
           </h2>
         </div>
         {average !== null ? (
-          <div className="flex items-center gap-4">
-            <span className="font-display text-[3.5rem] font-extrabold leading-none text-paper">{average.toFixed(1)}</span>
-            <span className="grid gap-1.5">
-              <Stars value={average} />
-              <Label>
-                {rated.length} client reviews
-              </Label>
-            </span>
-          </div>
+          <span className="flex items-center gap-3">
+            <span className="font-display text-[2rem] font-extrabold leading-none text-paper">{average.toFixed(1)}</span>
+            <Stars value={average} />
+            <Label>{rated.length} reviews</Label>
+          </span>
         ) : null}
       </header>
-      <ul className="columns-1 gap-5 md:columns-2 lg:columns-3 [&>li]:mb-5">
-        {testimonials.map((t) => (
+      <ul className="-mx-(--gutter) flex snap-x gap-4 overflow-x-auto px-(--gutter) [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        {testimonials.slice(0, 3).map((t) => (
           <Review key={t.id} t={t} />
         ))}
       </ul>
-      <p className="font-mono text-label uppercase text-steel">Shared with permission. Full references on request.</p>
     </Container>
   </section>
 );
