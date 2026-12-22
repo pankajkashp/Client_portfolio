@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/env";
+import { PortalOpen } from "./portal-open";
 
 const WORD = "FEELING";
 const PORTAL_INDEX = 4;
@@ -28,6 +29,7 @@ export const LetterPortal = ({ children }: { children: React.ReactNode }) => {
   const mask = useRef<SVGTextElement>(null);
   const maskZoom = useRef<SVGGElement>(null);
   const strokeZoom = useRef<SVGGElement>(null);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const el = root.current;
@@ -98,7 +100,16 @@ export const LetterPortal = ({ children }: { children: React.ReactNode }) => {
         if (i > 0) node.style.transform = `translateY(${(30 * (1 - r)).toFixed(1)}px)`;
       });
     };
+    let inside = false;
+    const gate = () => {
+      const box = el.getBoundingClientRect();
+      const next = box.top <= 1 && box.bottom >= window.innerHeight - 1;
+      if (next === inside) return;
+      inside = next;
+      setOpen(next);
+    };
     const onScroll = () => {
+      gate();
       if (!raf) raf = requestAnimationFrame(paint);
     };
     const relayout = () => {
@@ -112,6 +123,7 @@ export const LetterPortal = ({ children }: { children: React.ReactNode }) => {
       f = layout();
       if (prefersReducedMotion()) return;
       live = true;
+      gate();
       paint(performance.now());
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", relayout);
@@ -133,10 +145,10 @@ export const LetterPortal = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   return (
-    <div ref={root} aria-hidden="true" className="relative h-[260svh] md:h-[340svh] motion-reduce:h-svh">
+    <div ref={root} aria-hidden="true" className="relative h-[220svh] md:h-[260svh] motion-reduce:h-svh">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div data-portal-stage className="absolute inset-0 scale-[1.12] will-change-transform">
-          {children}
+          <PortalOpen value={open}>{children}</PortalOpen>
         </div>
         <svg ref={svg} className="absolute inset-0 size-full" preserveAspectRatio="xMidYMid meet">
           <defs>

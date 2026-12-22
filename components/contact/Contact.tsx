@@ -19,7 +19,7 @@ const Channel = ({ href, icon, take, title, value, hint, primary }: ChannelProps
     )}
   >
     <span className="flex items-center justify-between gap-4">
-      <span className={cn("font-mono text-label uppercase", primary ? "text-ink/70" : "text-brass")}>{take}</span>
+      <span className={cn("font-mono text-label uppercase", primary ? "text-ink/85" : "text-brass")}>{take}</span>
       <Icon name={icon} className="size-7" />
     </span>
     <span className="grid gap-3">

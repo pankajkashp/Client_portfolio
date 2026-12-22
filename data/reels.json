@@ -1,0 +1,44 @@
+{
+  "film": {
+    "projectId": "microdrama-long",
+    "mp4": "/loops/film.mp4",
+    "shots": [
+      {
+        "label": "Field",
+        "at": 0,
+        "sec": 4,
+        "strip": "/loops/film-shot-1.webp"
+      },
+      {
+        "label": "Kitchen",
+        "at": 4,
+        "sec": 4,
+        "strip": "/loops/film-shot-2.webp"
+      },
+      {
+        "label": "Table",
+        "at": 8,
+        "sec": 4,
+        "strip": "/loops/film-shot-3.webp"
+      },
+      {
+        "label": "Close-up",
+        "at": 12,
+        "sec": 4,
+        "strip": "/loops/film-shot-4.webp"
+      },
+      {
+        "label": "Clinic",
+        "at": 16,
+        "sec": 2.5,
+        "strip": "/loops/film-shot-5.webp"
+      },
+      {
+        "label": "Reaction",
+        "at": 18.5,
+        "sec": 4,
+        "strip": "/loops/film-shot-6.webp"
+      }
+    ]
+  }
+}

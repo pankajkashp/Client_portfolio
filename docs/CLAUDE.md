@@ -20,7 +20,7 @@ Read this file fully at the start of every session. Then read the doc that match
 
 A vintage film-studio world, dark. 3D is a mix, not the whole site:
 - Hero: strongest 3D landing (props, camera depth, showreel).
-- Selected Work has 3 room doors (Editing & motion, AI video, Micro dramas). Hover opens a door, click enters the room: category chips + video grid for that room. The old 5-door 3D section and "Behind the doors" were removed (client request, 2026-12-07).
+- Selected Work: 4 picture tabs (Micro Drama, UGC, Launch Video, Feature Video), 4-column grid. Micro Drama opens on Short form, Long form is a second tab. Doors, About and Process were removed (client request, 2026-12-22).
 - Every other section: same cinematic language with light depth (CSS 3D tilt, parallax, film-frame borders). No heavy canvas.
 - Timeline section behaves like a real editor timeline.
 - Work grid is the main proof. Many videos. See PERFORMANCE.md video rules.
@@ -28,24 +28,21 @@ A vintage film-studio world, dark. 3D is a mix, not the whole site:
 ## Sections (order)
 
 0. Preloader
-1. Hero (3D canvas 1)
-2. Showreel + stats
-3. Worked with (client name plates, trust strip)
-5. Selected Work (filterable grid, case-study modal)
-6. Timeline (editor-style, monitor, playhead)
+1. Hero (3D dot-matrix portrait, reel and clapper in one canvas, clickable film strip, no video)
+2. Letter portal (FEELING)
+3. Showreel + stats
+4. Worked with (client name plates, trust strip)
+5. Roll tape tunnel, then Selected Work (tabs, grid, case-study modal)
+6. Timeline (one long-form film, scrubbed by scroll)
 7. From the edit bay (client words, hidden until real)
-8. About / Behind the cut (client photos, contact-sheet grid)
-9. Process / Skills (software names as plain text)
-10. Contact ("Book a project", WhatsApp, email, LinkedIn)
+8. Spin the reel (spiral gallery)
+9. Contact ("Book a project", WhatsApp, email, LinkedIn)
 
-Work film strips (poster-only, sprocket border) run between sections so work is visible on every scroll stop.
+Hero portrait relief: `npm run portrait` builds `piyush-relief.webp` (depth) and `piyush-dots.webp` (still) in `public/photos/`, landmarks are set for the current photo. Timeline film: `data/reels.json`, files in `public/loops/`.
 
-## Categories (rooms)
+## Categories
 
-- Editing & motion: Long Form, Short Form.
-- AI video: Short Films, UGC Ads, Creator Content.
-- Micro dramas: Microdramas (own room, third door).
-(client request, 2026-12-07)
+Micro Drama, UGC, Launch Video, Feature Video. Videos are YouTube Unlisted, linked with `npm run yt -- <playlist link>`.
 
 ## Stack
 

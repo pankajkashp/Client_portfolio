@@ -50,6 +50,8 @@ next-env.d.ts
 *.mkv
 *.m4v
 !/public/loops/*.mp4
+!/public/previews/*.mp4
+!/public/previews/*.webm
 
 # generated reports (screenshots, lighthouse)
 /reports/*.png

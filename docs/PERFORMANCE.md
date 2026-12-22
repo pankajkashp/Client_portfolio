@@ -35,7 +35,7 @@ Site is video-heavy and 3D. Speed is a feature. These budgets are rules, not wis
 - Posters: WebP, `srcset` 640w and 1280w, `sizes` correct, `width` and `height` set, `loading="lazy"` except hero.
 - Full video: Bunny Stream HLS only. `hls.js/light` is a dynamic import (111 KB gz), loaded when the player opens. Safari uses native HLS. Low bitrate start, adaptive.
 - Never put large MP4 in the repo or `public/`. Build fails if any file in `public/` is over 1.6 MB (script check).
-- `navigator.connection.saveData` true or `effectiveType` 2g or 3g: posters only, no previews, no Lenis.
+- `navigator.connection.saveData` true or `effectiveType` 2g: posters only, no previews. Chrome and Brave often report 3g on fast links, so 3g still plays muted loops and previews (all under 1 MB). `isLowData` (3g) still turns Lenis off.
 - WebGL off only for saveData or 2g. Hero props are built in code (0 KB of models), so on 3g the only cost is the lazy three chunk after idle. Chrome often reports 3g on fast links, which would hide 3D from most real visitors.
 - Pause everything on `visibilitychange` hidden.
 - Work grid: first 9 cards render, rest on "Load more". Do not mount 25 video elements. A card mounts `<video>` only when it becomes active, otherwise only `<img>`.

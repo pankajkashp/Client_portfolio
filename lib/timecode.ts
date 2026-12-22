@@ -19,3 +19,8 @@ export const clockToTimecode = (date: Date, fps: number = FPS): string => {
   const frames = Math.floor((date.getMilliseconds() / 1000) * fps);
   return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}:${pad(frames)}`;
 };
+
+export const runtime = (seconds: number): string => {
+  const total = Math.round(seconds);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+};

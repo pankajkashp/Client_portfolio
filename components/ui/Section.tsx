@@ -23,7 +23,7 @@ export const Section = ({ id, eyebrow, title, tone = "ink", className, children 
   return (
     <section id={id} aria-labelledby={headingId} className={cn("py-(--section-y)", tones[tone], className)}>
       <Container>
-        <header className="mb-12 grid gap-4 md:mb-18">
+        <header className="mb-8 grid gap-4 md:mb-10">
           {eyebrow ? <Label tone={tone === "paper" ? "paper" : "brass"} className={tone === "paper" ? "text-ink/70" : undefined}>{eyebrow}</Label> : null}
           <h2 id={headingId} className="text-h2">
             {title}

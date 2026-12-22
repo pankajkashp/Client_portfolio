@@ -1,69 +1,65 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Label, Poster } from "@/components/ui";
+import { connection, prefersReducedMotion } from "@/lib/env";
 import { cn } from "@/lib/cn";
 import { framesToTimecode } from "@/lib/timecode";
-import type { TimelineClip } from "./clips";
-import { Monitor } from "./Monitor";
-import { useMonitorState } from "./use-monitor-state";
+import { canAutoPreview, videoController } from "@/lib/video-controller";
+import { shotAt } from "./clips";
+import { Monitor, type Film } from "./Monitor";
+import { useFilm } from "./use-film";
 
-export const TimelineMobile = ({ clips }: { clips: TimelineClip[] }) => {
+export const TimelineMobile = ({ film }: { film: Film }) => {
   const root = useRef<HTMLDivElement>(null);
+  const tc = useRef<HTMLSpanElement>(null);
+  const held = useRef(false);
   const [index, setIndex] = useState(0);
-  const { active, inView, observe, toggle, play, onStolen } = useMonitorState();
+  const { video, playing, shown, scrub, play, pause, bind } = useFilm("timeline-mobile", film.mp4);
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => observe(e.isIntersecting), {
-      rootMargin: "-30% 0px -30% 0px",
-    });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return void pause();
+        const auto = canAutoPreview({ reducedMotion: prefersReducedMotion(), connection: connection() });
+        if (auto && !held.current && videoController.activeId() === null) play();
+      },
+      { rootMargin: "-30% 0px -30% 0px" },
+    );
     io.observe(el);
     return () => io.disconnect();
-  }, [observe]);
+  }, [pause, play]);
+
+  const onTimeUpdate = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const t = e.currentTarget.currentTime;
+    setIndex(shotAt(film.shots, t));
+    if (tc.current) tc.current.textContent = framesToTimecode(Math.round(t * 24));
+  };
 
   const select = (i: number) => {
-    setIndex(Math.min(Math.max(i, 0), clips.length - 1));
+    const next = Math.min(Math.max(i, 0), film.shots.length - 1);
+    held.current = false;
+    setIndex(next);
+    scrub(film.shots[next].at + 0.05);
     play();
   };
 
-  const clip = clips[index];
+  const toggle = () => {
+    held.current = playing;
+    if (playing) pause();
+    else play();
+  };
 
   return (
-    <div ref={root} className="grid gap-6 md:hidden">
-      <div className="sticky top-16 z-10 -mx-(--gutter) bg-ink/95 px-(--gutter) pb-4 pt-2">
-        <Monitor
-          clip={clip}
-          index={index}
-          count={clips.length}
-          videoId="timeline-mobile"
-          playing={active}
-          live={inView}
-          timecode={framesToTimecode(clip.durationSec * 24)}
-          onToggle={toggle}
-          onStep={(dir) => select(index + dir)}
-          onStolen={onStolen}
-        />
-      </div>
-      <ol aria-label="Clips" className="grid border-t border-ink-line">
-        {clips.map((c, i) => (
-          <li key={c.id}>
-            <button
-              type="button"
-              aria-current={i === index ? "true" : undefined}
-              onClick={() => select(i)}
-              className={cn("grid w-full grid-cols-[3px_72px_1fr_auto] items-center gap-3 border-b border-ink-line py-3 pr-2 text-left", i === index && "bg-ink-raised")}
-            >
-              <span className={cn("h-full", i === index ? "bg-rec" : "bg-transparent")} />
-              <Poster seed={c.seed} aspect="16:9" src={c.poster} sizes="72px" />
-              <span className="grid min-w-0 gap-1">
-                <span className="truncate font-display text-[1.125rem] font-bold uppercase leading-none">{c.title}</span>
-                <Label>
-                  {i % 2 === 0 ? "V1" : "V2"} · {c.category}
-                </Label>
-              </span>
-              <span className="font-mono text-[11px] tabular-nums text-paper-dim">{framesToTimecode(c.durationSec * 24)}</span>
+    <div ref={root} className="grid gap-5 md:hidden">
+      <Monitor film={film} index={index} playing={playing} shown={shown} videoRef={video} bind={{ ...bind, onTimeUpdate, loop: true }} tcRef={tc} onToggle={toggle} onStep={(dir) => select(index + dir)} />
+      <ol aria-label="Shots" className="-mx-(--gutter) flex gap-1 overflow-x-auto px-(--gutter) [scrollbar-width:none]">
+        {film.shots.map((s, i) => (
+          <li key={s.label} className="shrink-0">
+            <button type="button" aria-current={i === index ? "true" : undefined} onClick={() => select(i)} className={cn("grid gap-2 border p-1.5 text-left", i === index ? "border-brass" : "border-ink-line")}>
+              <span aria-hidden="true" className="block h-[60px] w-[107px] bg-cover bg-left" style={{ backgroundImage: `url(${s.strip})` }} />
+              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-paper">{s.label}</span>
             </button>
           </li>
         ))}

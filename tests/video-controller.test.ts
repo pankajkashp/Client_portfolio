@@ -124,7 +124,8 @@ describe("canAutoPreview", () => {
     assert.equal(canAutoPreview({ reducedMotion: false }), true);
     assert.equal(canAutoPreview({ reducedMotion: true }), false);
     assert.equal(canAutoPreview({ reducedMotion: false, connection: { saveData: true } }), false);
-    assert.equal(canAutoPreview({ reducedMotion: false, connection: { effectiveType: "3g" } }), false);
+    assert.equal(canAutoPreview({ reducedMotion: false, connection: { effectiveType: "2g" } }), false);
+    assert.equal(canAutoPreview({ reducedMotion: false, connection: { effectiveType: "3g" } }), true);
     assert.equal(canAutoPreview({ reducedMotion: false, connection: { effectiveType: "4g" } }), true);
   });
   it("claim stops the active preview and keeps one owner", async () => {

@@ -6,7 +6,7 @@ import { Nav } from "@/components/layout/Nav";
 import { Portal } from "@/components/portal/Portal";
 import { Preloader } from "@/components/preloader/Preloader";
 import { Showreel } from "@/components/showreel/Showreel";
-import { FilmStrip } from "@/components/strip/FilmStrip";
+import { Spiral } from "@/components/spiral/Spiral";
 import { Timeline } from "@/components/timeline/Timeline";
 import { Testimonials } from "@/components/trust/Testimonials";
 import { WorkedWith } from "@/components/trust/WorkedWith";
@@ -30,13 +30,12 @@ export default function Home() {
         <Hero />
         <Portal />
         <Showreel />
-        <FilmStrip label="Work film strip" />
         {showClients ? <WorkedWith /> : null}
         <WorkTunnel />
         <WorkGrid />
         <Timeline />
         {showWords ? <Testimonials /> : null}
-        <FilmStrip label="More work" />
+        <Spiral />
         <Contact />
       </main>
       <Footer />

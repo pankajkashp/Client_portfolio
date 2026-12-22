@@ -46,12 +46,12 @@ export type Site = {
   placeholder: boolean;
   showreel: Showreel;
   grade: GradePair;
-  loops: { hero: Loop; portal: Loop };
+  loops: { portal: Loop };
 };
 
 export type Loop = { mp4: string; poster: string };
 
-export type HeroPhoto = { src: string | null; alt: string; placeholder: boolean };
+export type HeroPhoto = { src: string | null; map?: string; relief?: string | null; alt: string; placeholder: boolean };
 
 export type Photo = { id: string; frame: string; alt: string; src: string | null; placeholder: boolean };
 

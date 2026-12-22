@@ -32,7 +32,7 @@ const server = external ? null : spawn("npx", ["next", "start", "-p", String(por
 try {
   await waitFor(base);
   await mkdir("reports", { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: "chrome" });
   for (const route of routes.length ? routes : ["/"]) {
     const slug = route === "/" ? "home" : route.replace(/^\//, "").replace(/\//g, "-");
     for (const vp of viewports) {

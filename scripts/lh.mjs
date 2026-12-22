@@ -20,7 +20,7 @@ const waitFor = async (target, ms = 30000) => {
 try {
   await waitFor(url);
   await mkdir("reports", { recursive: true });
-  const chromePath = chromium.executablePath();
+  const chromePath = process.env.CHROME_PATH ?? chromium.executablePath();
   const scores = [];
   for (const run of [1, 2, 3]) {
     const out = `reports/lh-mobile-${run}.json`;

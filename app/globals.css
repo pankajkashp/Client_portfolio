@@ -19,7 +19,7 @@
   --dur-hero: 1200ms;
 
   --gutter: clamp(20px, 4vw, 64px);
-  --section-y: clamp(96px, 14vw, 200px);
+  --section-y: clamp(64px, 8vw, 120px);
   --container: 1440px;
 }
 
@@ -186,6 +186,15 @@ html.has-cursor * {
 
 html.has-cursor :is(input, textarea, select, [contenteditable="true"]) {
   cursor: auto;
+}
+
+html.has-cursor:has(dialog[open]),
+html.has-cursor:has(dialog[open]) * {
+  cursor: auto;
+}
+
+html.has-cursor:has(dialog[open]) :is(a, button) {
+  cursor: pointer;
 }
 
 html.lenis,
@@ -409,6 +418,13 @@ html[data-intro="skip"] #preloader {
   }
 }
 
+.dot-still {
+  image-rendering: pixelated;
+  mask-image: linear-gradient(to bottom, black 76%, transparent 98%), radial-gradient(circle, black 48%, transparent 66%);
+  mask-size: 100% 100%, calc(100% / 136) calc(100% / 126);
+  mask-composite: intersect;
+}
+
 .vf-scan {
   top: -6rem;
   animation: vf-scan 6s linear infinite;
@@ -417,29 +433,6 @@ html[data-intro="skip"] #preloader {
 @keyframes vf-scan {
   to {
     top: 100%;
-  }
-}
-
-.vf-focus {
-  animation: vf-focus 5s ease-in-out infinite;
-}
-
-@keyframes vf-focus {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(1.25);
-  }
-  12%,
-  70% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-  16% {
-    opacity: 0.3;
-  }
-  20% {
-    opacity: 0.9;
   }
 }
 
@@ -495,7 +488,6 @@ html[data-intro="skip"] #preloader {
   .hero-scroll::after,
   .vf-kenburns,
   .vf-scan,
-  .vf-focus,
   .vf-meter,
   .vf-batt {
     animation: none;

@@ -1,21 +1,35 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Poster } from "@/components/ui";
+import { cn } from "@/lib/cn";
 import type { Aspect } from "@/lib/types";
 
 type TunnelFrame = { id: string; seed: number; aspect: Aspect; poster: { w640: string; w1280: string; alt: string } | null };
 
-const PER_RING = 6;
-const DEPTH = 700;
-const RADIUS = 520;
+const PER_RING = 8;
+const DEPTH = 380;
+const RADIUS = 560;
 
 export const FilmTunnel = ({ frames }: { frames: TunnelFrame[] }) => {
   const wrap = useRef<HTMLDivElement>(null);
   const rig = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
   const rings = Math.ceil(frames.length / PER_RING);
   const travel = rings * DEPTH;
+
+  useEffect(() => {
+    const w = wrap.current;
+    if (!w) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setNear(true);
+      io.disconnect();
+    }, { rootMargin: "150% 0px" });
+    io.observe(w);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const w = wrap.current;
@@ -53,17 +67,19 @@ export const FilmTunnel = ({ frames }: { frames: TunnelFrame[] }) => {
         <div ref={rig} className="absolute left-1/2 top-1/2 size-0 will-change-transform [transform-style:preserve-3d]">
           {frames.map((f, i) => {
             const ring = Math.floor(i / PER_RING);
-            const a = ((i % PER_RING) / PER_RING) * Math.PI * 2 + ring * 0.5;
-            const x = Math.cos(a) * RADIUS;
-            const y = Math.sin(a) * RADIUS * 0.62;
-            const z = -ring * DEPTH - 300;
+            const a = ((i % PER_RING) / PER_RING) * Math.PI * 2 + ring * 0.4;
+            const rad = RADIUS * (ring % 2 ? 0.82 : 1);
+            const x = Math.cos(a) * rad;
+            const y = Math.sin(a) * rad * 0.62;
+            const z = -ring * DEPTH - 200;
+            const tall = f.aspect === "9:16";
             return (
               <div
                 key={f.id}
-                className="absolute w-[300px] -translate-x-1/2 -translate-y-1/2 border border-brass/30 bg-ink p-1.5"
+                className={cn("absolute -translate-x-1/2 -translate-y-1/2 border border-brass/30 bg-ink p-1.5", tall ? "w-[170px]" : "w-[320px]")}
                 style={{ transform: `translate3d(${x.toFixed(0)}px,${y.toFixed(0)}px,${z}px) rotateZ(${((a * 180) / Math.PI / 12).toFixed(1)}deg)` }}
               >
-                <Poster seed={f.seed} aspect="16:9" src={f.poster} sizes="300px" />
+                <Poster seed={f.seed} aspect={tall ? "9:16" : "16:9"} src={near ? f.poster : null} eager sizes={tall ? "170px" : "320px"} />
               </div>
             );
           })}

@@ -11,6 +11,7 @@ type PosterProps = {
   src?: { w640: string; w1280: string; alt: string } | null;
   sizes?: string;
   priority?: boolean;
+  eager?: boolean;
   className?: string;
 };
 
@@ -42,7 +43,7 @@ const Motif = ({ kind }: { kind: number }) => {
   return <span className="absolute inset-x-0 top-[58%] h-px bg-paper/25" />;
 };
 
-export const Poster = ({ seed, aspect, label, frame, src, sizes = "(min-width: 768px) 33vw, 100vw", priority = false, className }: PosterProps) => {
+export const Poster = ({ seed, aspect, label, frame, src, sizes = "(min-width: 768px) 33vw, 100vw", priority = false, eager = false, className }: PosterProps) => {
   const light = lights[seed % lights.length];
   return (
     <div className={cn("relative overflow-hidden bg-ink-raised", className)} style={{ aspectRatio: ratios[aspect] }}>
@@ -53,6 +54,7 @@ export const Poster = ({ seed, aspect, label, frame, src, sizes = "(min-width: 7
           fill
           sizes={sizes}
           priority={priority}
+          loading={priority ? undefined : eager ? "eager" : "lazy"}
           className="object-cover"
         />
       ) : (

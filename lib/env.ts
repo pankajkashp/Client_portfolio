@@ -28,6 +28,27 @@ export const whenIdle = (fn: () => void, timeout = 1500): (() => void) => {
   return () => globalThis.clearTimeout(id);
 };
 
+export const afterTouch = (fn: () => void, wait: number): (() => void) => {
+  const events = ["pointerdown", "touchstart", "scroll"] as const;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const stop = () => {
+    clearTimeout(timer);
+    window.removeEventListener("load", arm);
+    events.forEach((e) => window.removeEventListener(e, go));
+  };
+  const go = () => {
+    stop();
+    fn();
+  };
+  const arm = () => {
+    timer = setTimeout(go, wait);
+  };
+  events.forEach((e) => window.addEventListener(e, go, { passive: true }));
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm, { once: true });
+  return stop;
+};
+
 export const canRunWebGL = (): boolean => {
   if (prefersReducedMotion() || isVeryLowData()) return false;
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;

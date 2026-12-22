@@ -1,11 +1,10 @@
 import type { Ref } from "react";
-import { Poster } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { framesToTimecode } from "@/lib/timecode";
-import { secondsAt, type PlacedClip } from "./clips";
+import { secondsAt, type PlacedShot } from "./clips";
 
 type TracksProps = {
-  placed: PlacedClip[];
+  placed: PlacedShot[];
   width: number;
   active: number;
   contentRef: Ref<HTMLDivElement>;
@@ -22,16 +21,7 @@ const wave = (w: number, seed: number) => {
 
 const Head = ({ id }: { id: string }) => <span className="grid h-full w-14 shrink-0 place-content-center border-r border-ink-line bg-ink-raised font-mono text-label text-paper-dim">{id}</span>;
 
-const Strip = ({ clip }: { clip: PlacedClip }) =>
-  clip.poster ? (
-    <span aria-hidden="true" className="absolute inset-0 bg-repeat-x opacity-75" style={{ backgroundImage: `url(${clip.poster.w640})`, backgroundSize: "auto 100%" }} />
-  ) : (
-    <span aria-hidden="true" className="absolute inset-0 flex opacity-70">
-      {[0, 1, 2].map((k) => (
-        <Poster key={k} seed={clip.seed + k} aspect="16:9" className="h-full flex-1 !aspect-auto" />
-      ))}
-    </span>
-  );
+const Strip = ({ src }: { src: string }) => <span aria-hidden="true" className="absolute inset-0 bg-repeat-x opacity-85" style={{ backgroundImage: `url(${src})`, backgroundSize: "auto 100%" }} />;
 
 export const Tracks = ({ placed, width, active, contentRef, onPick }: TracksProps) => {
   const ticks = Array.from({ length: Math.floor(width / 40) + 1 }, (_, i) => i * 40);
@@ -52,7 +42,7 @@ export const Tracks = ({ placed, width, active, contentRef, onPick }: TracksProp
           <div aria-hidden="true" className="relative border-b border-ink-line">
             {ticks.map((x) => (
               <span key={x} className="absolute bottom-0 w-px bg-paper-dim/40" style={{ left: x, height: x % 200 === 0 ? 12 : 6 }}>
-                {x % 200 === 0 ? <span className="absolute left-1.5 top-[-12px] whitespace-nowrap font-mono text-[10px] tabular-nums text-steel">{framesToTimecode(Math.round(secondsAt(placed, x)) * 24)}</span> : null}
+                {x % 200 === 0 ? <span className="absolute left-1.5 top-[-12px] whitespace-nowrap font-mono text-[10px] tabular-nums text-steel">{framesToTimecode(Math.round(secondsAt(x)) * 24)}</span> : null}
               </span>
             ))}
           </div>
@@ -61,10 +51,10 @@ export const Tracks = ({ placed, width, active, contentRef, onPick }: TracksProp
               {placed.map((c, i) =>
                 c.track === track ? (
                   <button
-                    key={c.id}
+                    key={c.label}
                     type="button"
                     data-clip={i}
-                    aria-label={`${c.title}, ${c.label}. Load in monitor`}
+                    aria-label={`Shot ${i + 1}, ${c.label}`}
                     aria-current={i === active ? "true" : undefined}
                     onClick={() => onPick(i)}
                     className={cn(
@@ -73,8 +63,8 @@ export const Tracks = ({ placed, width, active, contentRef, onPick }: TracksProp
                     )}
                     style={{ left: c.x, width: c.width }}
                   >
-                    <Strip clip={c} />
-                    <span className="absolute inset-x-0 top-0 bg-ink/70 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paper">{c.title}</span>
+                    <Strip src={c.strip} />
+                    <span className="absolute inset-x-0 top-0 bg-ink/70 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paper">{c.label}</span>
                   </button>
                 ) : null,
               )}
@@ -82,9 +72,9 @@ export const Tracks = ({ placed, width, active, contentRef, onPick }: TracksProp
           ))}
           <div aria-hidden="true" className="relative">
             {placed.map((c, i) => (
-              <span key={c.id} className={cn("absolute inset-y-[5px] overflow-hidden border", i === active ? "border-brass/70 bg-brass/10" : "border-brass/25 bg-brass/5")} style={{ left: c.x, width: c.width }}>
+              <span key={c.label} className={cn("absolute inset-y-[5px] overflow-hidden border", i === active ? "border-brass/70 bg-brass/10" : "border-brass/25 bg-brass/5")} style={{ left: c.x, width: c.width }}>
                 <svg viewBox={`0 0 ${c.width} 36`} preserveAspectRatio="none" className="size-full">
-                  <path d={wave(c.width, c.seed)} stroke="rgba(200,150,62,0.6)" strokeWidth="1.2" />
+                  <path d={wave(c.width, i + 1)} stroke="rgba(200,150,62,0.6)" strokeWidth="1.2" />
                 </svg>
               </span>
             ))}

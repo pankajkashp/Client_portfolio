@@ -12,6 +12,7 @@
     "shoot": "node scripts/shoot.mjs",
     "lh": "node scripts/lh.mjs",
     "assets": "node scripts/make-assets.mjs",
+    "portrait": "node scripts/portrait-depth.mjs",
     "models": "node scripts/optimize-models.mjs",
     "measure": "node scripts/measure.mjs",
     "prebuild": "node scripts/check-public.mjs",
@@ -33,7 +34,8 @@
     "shoot:final": "node scripts/shoot-final.mjs",
     "shoot:rooms": "node scripts/shoot-rooms.mjs",
     "shoot:dive": "node scripts/shoot-dive.mjs",
-    "doors": "node scripts/make-doors.mjs"
+    "doors": "node scripts/make-doors.mjs",
+    "yt": "node scripts/youtube-sync.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

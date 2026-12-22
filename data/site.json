@@ -84,11 +84,18 @@
     "linkedin"
   ],
   "showreel": {
-    "preview": null,
-    "poster": null,
-    "videoId": null,
-    "durationSeconds": 84,
-    "placeholder": true
+    "preview": {
+      "mp4": "/previews/launch-video3.mp4",
+      "webm": "/previews/launch-video3.webm"
+    },
+    "poster": {
+      "w640": "/posters/launch-video3-640.webp",
+      "w1280": "/posters/launch-video3-1280.webp",
+      "alt": "Still from a launch film"
+    },
+    "videoId": "LAJA0BICOEo",
+    "durationSeconds": 41,
+    "placeholder": false
   },
   "grade": {
     "raw": null,
@@ -97,18 +104,16 @@
     "placeholder": true
   },
   "heroPhoto": {
-    "src": "/photos/piyush-01-1600.webp",
-    "alt": "PLACEHOLDER: Piyush Upadhyay, hero portrait",
-    "placeholder": true
+    "src": "/photos/piyush-dots.webp",
+    "map": "/photos/piyush-cut-640.webp",
+    "relief": "/photos/piyush-relief.webp",
+    "alt": "Piyush Upadhyay, video editor",
+    "placeholder": false
   },
   "loops": {
-    "hero": {
-      "mp4": "/loops/hero.mp4",
-      "poster": "/loops/hero.webp"
-    },
     "portal": {
-      "mp4": "/loops/portal.mp4",
-      "poster": "/loops/portal.webp"
+      "mp4": "/loops/portal-intro.mp4",
+      "poster": "/loops/portal-intro.webp"
     }
   }
 }

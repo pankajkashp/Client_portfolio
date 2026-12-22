@@ -289,6 +289,15 @@
         },
         "placeholder": {
           "type": "boolean"
+        },
+        "relief": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "map": {
+          "type": "string"
         }
       }
     },
@@ -296,26 +305,9 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "hero",
         "portal"
       ],
       "properties": {
-        "hero": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "mp4",
-            "poster"
-          ],
-          "properties": {
-            "mp4": {
-              "type": "string"
-            },
-            "poster": {
-              "type": "string"
-            }
-          }
-        },
         "portal": {
           "type": "object",
           "additionalProperties": false,

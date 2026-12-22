@@ -5,9 +5,9 @@ import { cn } from "@/lib/cn";
 import { connection, prefersReducedMotion, whenIdle } from "@/lib/env";
 import { canAutoPreview, videoController, type VideoSources } from "@/lib/video-controller";
 
-type LoopVideoProps = { id: string; sources: VideoSources; className?: string; desktopOnly?: boolean };
+type LoopVideoProps = { id: string; sources: VideoSources; className?: string; desktopOnly?: boolean; active?: boolean };
 
-export const LoopVideo = ({ id, sources, className, desktopOnly = false }: LoopVideoProps) => {
+export const LoopVideo = ({ id, sources, className, desktopOnly = false, active = true }: LoopVideoProps) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -19,13 +19,13 @@ export const LoopVideo = ({ id, sources, className, desktopOnly = false }: LoopV
     let visible = false;
     let failed = false;
     const sync = () => {
-      const active = videoController.activeId();
-      if (visible && ok() && !document.hidden && active === null && !failed) {
+      const current = videoController.activeId();
+      if (active && visible && ok() && !document.hidden && current === null && !failed) {
         void videoController.request(id, el, sources).then((on) => {
           failed = !on;
           setPlaying(on);
         });
-      } else if ((!visible || document.hidden) && active === id) {
+      } else if ((!active || !visible || document.hidden) && current === id) {
         videoController.release(id);
         setPlaying(false);
       }
@@ -37,7 +37,7 @@ export const LoopVideo = ({ id, sources, className, desktopOnly = false }: LoopV
       },
       { rootMargin: "-35% 0px -35% 0px" },
     );
-    const cancel = whenIdle(() => io.observe(el), 1500);
+    const cancel = active ? whenIdle(() => io.observe(el), 1500) : () => {};
     const off = videoController.subscribe((current) => {
       if (current !== id) setPlaying(false);
       if (current === null) sync();
@@ -50,8 +50,9 @@ export const LoopVideo = ({ id, sources, className, desktopOnly = false }: LoopV
       off();
       document.removeEventListener("visibilitychange", onVisibility);
       videoController.release(id);
+      setPlaying(false);
     };
-  }, [id, sources, desktopOnly]);
+  }, [id, sources, desktopOnly, active]);
 
   return (
     <video

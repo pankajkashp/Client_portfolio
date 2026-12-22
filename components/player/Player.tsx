@@ -6,6 +6,8 @@ import { cn } from "@/lib/cn";
 import type { VideoSource } from "@/lib/types";
 import { videoController } from "@/lib/video-controller";
 import { attachSource } from "./attach";
+import { Control, FPS } from "./controls";
+import { YouTubePlayer } from "./YouTubePlayer";
 
 type PlayerProps = {
   id: string;
@@ -14,39 +16,6 @@ type PlayerProps = {
   poster?: string;
   className?: string;
   compact?: boolean;
-};
-
-const FPS = 24;
-
-const Control = ({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) => (
-  <button type="button" aria-label={label} onClick={onClick} className="grid size-11 shrink-0 place-content-center text-paper transition-colors duration-200 hover:text-brass">
-    {children}
-  </button>
-);
-
-const YouTube = ({ id, videoId, title, className }: { id: string; videoId: string; title: string; className?: string }) => {
-  const [on, setOn] = useState(true);
-  useEffect(() => {
-    videoController.claim(id, () => setOn(false));
-    return () => videoController.release(id);
-  }, [id]);
-  return (
-    <div className={cn("relative bg-ink", className)}>
-      {on ? (
-        <iframe
-          title={title}
-          src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
-          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-          allowFullScreen
-          className="absolute inset-0 size-full"
-        />
-      ) : (
-        <button type="button" onClick={() => setOn(true)} className="absolute inset-0 grid place-content-center text-paper" aria-label={`Play ${title}`}>
-          <Icon name="play" className="size-10" />
-        </button>
-      )}
-    </div>
-  );
 };
 
 export const Player = ({ id, source, title, poster, className, compact = false }: PlayerProps) => {
@@ -81,7 +50,7 @@ export const Player = ({ id, source, title, poster, className, compact = false }
     };
   }, [id, source]);
 
-  if (source.kind === "youtube") return <YouTube id={id} videoId={source.id} title={title} className={className} />;
+  if (source.kind === "youtube") return <YouTubePlayer id={id} videoId={source.id} title={title} poster={poster} className={className} compact={compact} />;
 
   const el = () => video.current;
   const toggle = () => {

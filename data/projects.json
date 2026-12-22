@@ -2,328 +2,631 @@
   "$schema": "./projects.schema.json",
   "projects": [
     {
-      "id": "sample-short-form-1",
-      "title": "Sample Short One",
-      "category": "ugc",
-      "year": 2025,
+      "id": "launch-video",
+      "title": "Launch Film 01",
+      "category": "launch",
+      "year": 2026,
       "role": "Editor",
       "tools": [
         "Editing",
-        "Sound design",
-        "Captions"
+        "Motion graphics",
+        "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Short Form project.",
+      "summary": "Launch film cut for a clear hook, product story and a clean call to action.",
       "result": null,
-      "aspect": "9:16",
-      "durationSec": 32,
+      "aspect": "16:9",
+      "durationSec": 47,
       "poster": {
-        "w640": "/posters/sample-short-form-1-640.webp",
-        "w1280": "/posters/sample-short-form-1-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Reel One"
+        "w640": "/posters/launch-video-640.webp",
+        "w1280": "/posters/launch-video-1280.webp",
+        "alt": "Still from Launch Film 01"
       },
-      "preview": null,
+      "preview": {
+        "mp4": "/previews/launch-video.mp4",
+        "webm": "/previews/launch-video.webm"
+      },
       "featured": true,
       "order": 1,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "6T-crZWGb_k"
+      }
     },
     {
-      "id": "sample-short-form-2",
-      "title": "Sample Short Two",
-      "category": "ugc",
-      "year": 2025,
+      "id": "launch-video1",
+      "title": "Launch Film 02",
+      "category": "launch",
+      "year": 2026,
       "role": "Editor",
       "tools": [
         "Editing",
-        "Sound design",
-        "Captions"
+        "Motion graphics",
+        "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Short Form project.",
+      "summary": "Launch film cut for a clear hook, product story and a clean call to action.",
       "result": null,
-      "aspect": "9:16",
-      "durationSec": 48,
+      "aspect": "16:9",
+      "durationSec": 78,
       "poster": {
-        "w640": "/posters/sample-short-form-2-640.webp",
-        "w1280": "/posters/sample-short-form-2-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Reel Two"
+        "w640": "/posters/launch-video1-640.webp",
+        "w1280": "/posters/launch-video1-1280.webp",
+        "alt": "Still from Launch Film 02"
       },
-      "preview": null,
+      "preview": {
+        "mp4": "/previews/launch-video1.mp4",
+        "webm": "/previews/launch-video1.webm"
+      },
       "featured": false,
       "order": 2,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "ieN3uhm9oF4"
+      }
     },
     {
-      "id": "sample-long-format-1",
-      "title": "Sample Long Cut One",
+      "id": "launch-video2",
+      "title": "Launch Film 03",
       "category": "launch",
-      "year": 2025,
+      "year": 2026,
       "role": "Editor",
       "tools": [
-        "AI generation",
         "Editing",
-        "Color"
+        "Motion graphics",
+        "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Long Format project.",
+      "summary": "Launch film cut for a clear hook, product story and a clean call to action.",
       "result": null,
       "aspect": "16:9",
-      "durationSec": 1260,
+      "durationSec": 48,
       "poster": {
-        "w640": "/posters/sample-long-format-1-640.webp",
-        "w1280": "/posters/sample-long-format-1-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample AI Film One"
+        "w640": "/posters/launch-video2-640.webp",
+        "w1280": "/posters/launch-video2-1280.webp",
+        "alt": "Still from Launch Film 03"
       },
-      "preview": null,
-      "featured": true,
+      "preview": {
+        "mp4": "/previews/launch-video2.mp4",
+        "webm": "/previews/launch-video2.webm"
+      },
+      "featured": false,
       "order": 3,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "cS3TTRN0PUs"
+      }
     },
     {
-      "id": "sample-long-format-2",
-      "title": "Sample Long Cut Two",
+      "id": "launch-video3",
+      "title": "Launch Film 04",
       "category": "launch",
-      "year": 2025,
+      "year": 2026,
       "role": "Editor",
       "tools": [
-        "AI generation",
         "Editing",
-        "Color"
+        "Motion graphics",
+        "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Long Format project.",
+      "summary": "Launch film cut for a clear hook, product story and a clean call to action.",
       "result": null,
       "aspect": "16:9",
-      "durationSec": 620,
+      "durationSec": 41,
       "poster": {
-        "w640": "/posters/sample-long-format-2-640.webp",
-        "w1280": "/posters/sample-long-format-2-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample AI Spot Two"
+        "w640": "/posters/launch-video3-640.webp",
+        "w1280": "/posters/launch-video3-1280.webp",
+        "alt": "Still from Launch Film 04"
       },
-      "preview": null,
+      "preview": {
+        "mp4": "/previews/launch-video3.mp4",
+        "webm": "/previews/launch-video3.webm"
+      },
       "featured": false,
       "order": 4,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "LAJA0BICOEo"
+      }
     },
     {
-      "id": "sample-launch-video-1",
-      "title": "Sample Short Film One",
+      "id": "featuring-video",
+      "title": "Feature Film 01",
       "category": "feature",
-      "year": 2025,
+      "year": 2026,
       "role": "Editor",
       "tools": [
-        "Motion design",
-        "Typography",
+        "Editing",
+        "Color",
         "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Launch Videos project.",
+      "summary": "Feature-style edit, paced around the story and the faces.",
       "result": null,
       "aspect": "16:9",
-      "durationSec": 75,
+      "durationSec": 48,
       "poster": {
-        "w640": "/posters/sample-launch-video-1-640.webp",
-        "w1280": "/posters/sample-launch-video-1-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Motion One"
+        "w640": "/posters/featuring-video-640.webp",
+        "w1280": "/posters/featuring-video-1280.webp",
+        "alt": "Still from Feature Film 01"
       },
-      "preview": null,
+      "preview": {
+        "mp4": "/previews/featuring-video.mp4",
+        "webm": "/previews/featuring-video.webm"
+      },
       "featured": true,
       "order": 5,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "mmp9i3aDq7s"
+      }
     },
     {
-      "id": "sample-launch-video-2",
-      "title": "Sample Short Film Two",
-      "category": "feature",
-      "year": 2025,
+      "id": "micro-drama",
+      "title": "Micro Drama 01",
+      "category": "microdrama",
+      "year": 2026,
       "role": "Editor",
       "tools": [
-        "Motion design",
-        "Typography",
+        "Editing",
+        "Captions",
         "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Launch Videos project.",
+      "summary": "Episodic drama cut for the hook, the tension and the cliffhanger.",
       "result": null,
-      "aspect": "16:9",
-      "durationSec": 45,
+      "aspect": "9:16",
+      "durationSec": 257,
       "poster": {
-        "w640": "/posters/sample-launch-video-2-640.webp",
-        "w1280": "/posters/sample-launch-video-2-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Motion Two"
+        "w640": "/posters/micro-drama-640.webp",
+        "w1280": "/posters/micro-drama-1280.webp",
+        "alt": "Still from Micro Drama 01"
       },
-      "preview": null,
+      "preview": {
+        "mp4": "/previews/micro-drama.mp4",
+        "webm": "/previews/micro-drama.webm"
+      },
       "featured": false,
       "order": 6,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "4cgS_sTc0ug"
+      }
     },
     {
-      "id": "sample-microdramas-1",
-      "title": "Sample Episode One",
+      "id": "micro-drama5",
+      "title": "Micro Drama 02",
       "category": "microdrama",
-      "year": 2025,
+      "year": 2026,
       "role": "Editor",
       "tools": [
         "Editing",
-        "Color",
+        "Captions",
         "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Microdramas project.",
+      "summary": "Episodic drama cut for the hook, the tension and the cliffhanger.",
       "result": null,
       "aspect": "9:16",
-      "durationSec": 110,
+      "durationSec": 63,
       "poster": {
-        "w640": "/posters/sample-microdramas-1-640.webp",
-        "w1280": "/posters/sample-microdramas-1-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Brand Spot One"
+        "w640": "/posters/micro-drama5-640.webp",
+        "w1280": "/posters/micro-drama5-1280.webp",
+        "alt": "Still from Micro Drama 02"
       },
-      "preview": null,
-      "featured": true,
+      "preview": {
+        "mp4": "/previews/micro-drama5.mp4",
+        "webm": "/previews/micro-drama5.webm"
+      },
+      "featured": false,
       "order": 7,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "iLyle-llrgw"
+      }
     },
     {
-      "id": "sample-microdramas-2",
-      "title": "Sample Episode Two",
+      "id": "microdrama",
+      "title": "Micro Drama 03",
       "category": "microdrama",
-      "year": 2025,
+      "year": 2026,
       "role": "Editor",
       "tools": [
         "Editing",
-        "Color",
+        "Captions",
         "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, Microdramas project.",
+      "summary": "Episodic drama cut for the hook, the tension and the cliffhanger.",
       "result": null,
       "aspect": "9:16",
-      "durationSec": 95,
+      "durationSec": 82,
       "poster": {
-        "w640": "/posters/sample-microdramas-2-640.webp",
-        "w1280": "/posters/sample-microdramas-2-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Product Ad Two"
+        "w640": "/posters/microdrama-b-640.webp",
+        "w1280": "/posters/microdrama-b-1280.webp",
+        "alt": "Still from Micro Drama 03"
       },
-      "preview": null,
+      "preview": {
+        "mp4": "/previews/microdrama.mp4",
+        "webm": "/previews/microdrama.webm"
+      },
       "featured": false,
       "order": 8,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "Fszfsp-UNRU"
+      }
     },
     {
-      "id": "sample-ugc-ads-1",
-      "title": "Sample UGC Ad One",
-      "category": "ugc",
-      "year": 2025,
+      "id": "microdrama-4",
+      "title": "Micro Drama 04",
+      "category": "microdrama",
+      "year": 2026,
       "role": "Editor",
       "tools": [
         "Editing",
-        "Color",
-        "Sound mix"
+        "Captions",
+        "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
+      "summary": "Episodic drama cut for the hook, the tension and the cliffhanger.",
       "result": null,
       "aspect": "9:16",
-      "durationSec": 30,
+      "durationSec": 104,
       "poster": {
-        "w640": "/posters/sample-ugc-ads-1-640.webp",
-        "w1280": "/posters/sample-ugc-ads-1-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Short Film One"
+        "w640": "/posters/microdrama-4-640.webp",
+        "w1280": "/posters/microdrama-4-1280.webp",
+        "alt": "Still from Micro Drama 04"
       },
-      "preview": null,
-      "featured": true,
+      "preview": {
+        "mp4": "/previews/microdrama-4.mp4",
+        "webm": "/previews/microdrama-4.webm"
+      },
+      "featured": false,
       "order": 9,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "AdeaaSRHuT8"
+      }
     },
     {
-      "id": "sample-ugc-ads-2",
-      "title": "Sample UGC Ad Two",
-      "category": "ugc",
-      "year": 2025,
+      "id": "microdrama-long",
+      "title": "Micro Drama 05",
+      "category": "microdrama",
+      "year": 2026,
       "role": "Editor",
       "tools": [
         "Editing",
-        "Color",
-        "Sound mix"
+        "Captions",
+        "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
+      "summary": "Episodic drama cut for the hook, the tension and the cliffhanger.",
+      "result": null,
+      "aspect": "16:9",
+      "durationSec": 114,
+      "poster": {
+        "w640": "/posters/microdrama-long-640.webp",
+        "w1280": "/posters/microdrama-long-1280.webp",
+        "alt": "Still from Micro Drama 05"
+      },
+      "preview": {
+        "mp4": "/previews/microdrama-long.mp4",
+        "webm": "/previews/microdrama-long.webm"
+      },
+      "featured": true,
+      "order": 10,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "UlpCJXl5Hn4"
+      }
+    },
+    {
+      "id": "microdrama-short",
+      "title": "Micro Drama 06",
+      "category": "microdrama",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "Episodic drama cut for the hook, the tension and the cliffhanger.",
       "result": null,
       "aspect": "9:16",
-      "durationSec": 24,
+      "durationSec": 93,
       "poster": {
-        "w640": "/posters/sample-ugc-ads-2-640.webp",
-        "w1280": "/posters/sample-ugc-ads-2-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Short Film Two"
+        "w640": "/posters/microdrama-short-640.webp",
+        "w1280": "/posters/microdrama-short-1280.webp",
+        "alt": "Still from Micro Drama 06"
       },
-      "preview": null,
-      "featured": false,
-      "order": 10,
-      "placeholder": true,
-      "video": null
-    },
-    {
-      "id": "sample-creator-1",
-      "title": "Sample Creator One",
-      "category": "feature",
-      "year": 2025,
-      "role": "Editor",
-      "tools": [
-        "Editing",
-        "Color",
-        "Sound mix"
-      ],
-      "client": null,
-      "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
-      "result": null,
-      "aspect": "16:9",
-      "durationSec": 30,
-      "poster": {
-        "w640": "/posters/sample-ugc-ads-1-640.webp",
-        "w1280": "/posters/sample-ugc-ads-1-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Short Film One"
+      "preview": {
+        "mp4": "/previews/microdrama-short.mp4",
+        "webm": "/previews/microdrama-short.webm"
       },
-      "preview": null,
-      "featured": false,
+      "featured": true,
       "order": 11,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "XGWIdpBMuLs"
+      }
     },
     {
-      "id": "sample-creator-2",
-      "title": "Sample Creator Two",
-      "category": "feature",
-      "year": 2025,
+      "id": "microdrama-short1",
+      "title": "Micro Drama 07",
+      "category": "microdrama",
+      "year": 2026,
       "role": "Editor",
       "tools": [
         "Editing",
-        "Color",
-        "Sound mix"
+        "Captions",
+        "Sound design"
       ],
       "client": null,
-      "summary": "PLACEHOLDER: one-line summary, UGC Ads project.",
+      "summary": "Episodic drama cut for the hook, the tension and the cliffhanger.",
       "result": null,
-      "aspect": "16:9",
-      "durationSec": 24,
+      "aspect": "9:16",
+      "durationSec": 290,
       "poster": {
-        "w640": "/posters/sample-ugc-ads-2-640.webp",
-        "w1280": "/posters/sample-ugc-ads-2-1280.webp",
-        "alt": "PLACEHOLDER: still frame from Sample Short Film Two"
+        "w640": "/posters/microdrama-short1-640.webp",
+        "w1280": "/posters/microdrama-short1-1280.webp",
+        "alt": "Still from Micro Drama 07"
       },
-      "preview": null,
+      "preview": {
+        "mp4": "/previews/microdrama-short1.mp4",
+        "webm": "/previews/microdrama-short1.webm"
+      },
       "featured": false,
       "order": 12,
-      "placeholder": true,
-      "video": null
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "aUeWpzTSNfQ"
+      }
+    },
+    {
+      "id": "microdrama-short2",
+      "title": "Micro Drama 08",
+      "category": "microdrama",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "Episodic drama cut for the hook, the tension and the cliffhanger.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 255,
+      "poster": {
+        "w640": "/posters/microdrama-short2-640.webp",
+        "w1280": "/posters/microdrama-short2-1280.webp",
+        "alt": "Still from Micro Drama 08"
+      },
+      "preview": {
+        "mp4": "/previews/microdrama-short2.mp4",
+        "webm": "/previews/microdrama-short2.webm"
+      },
+      "featured": false,
+      "order": 13,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "jWLJ8Uhj-dU"
+      }
+    },
+    {
+      "id": "ugc-short",
+      "title": "UGC Ad 01",
+      "category": "ugc",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "UGC-style ad cut for the first-second hook and watch time.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 29,
+      "poster": {
+        "w640": "/posters/ugc-short-640.webp",
+        "w1280": "/posters/ugc-short-1280.webp",
+        "alt": "Still from UGC Ad 01"
+      },
+      "preview": {
+        "mp4": "/previews/ugc-short.mp4",
+        "webm": "/previews/ugc-short.webm"
+      },
+      "featured": false,
+      "order": 15,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "dCIUYUA5oAw"
+      }
+    },
+    {
+      "id": "ugc-short1",
+      "title": "UGC Ad 02",
+      "category": "ugc",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "UGC-style ad cut for the first-second hook and watch time.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 72,
+      "poster": {
+        "w640": "/posters/ugc-short1-640.webp",
+        "w1280": "/posters/ugc-short1-1280.webp",
+        "alt": "Still from UGC Ad 02"
+      },
+      "preview": {
+        "mp4": "/previews/ugc-short1.mp4",
+        "webm": "/previews/ugc-short1.webm"
+      },
+      "featured": false,
+      "order": 16,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "NQWuNK5NTTI"
+      }
+    },
+    {
+      "id": "ugc-short2",
+      "title": "UGC Ad 03",
+      "category": "ugc",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "UGC-style ad cut for the first-second hook and watch time.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 31,
+      "poster": {
+        "w640": "/posters/ugc-short2-640.webp",
+        "w1280": "/posters/ugc-short2-1280.webp",
+        "alt": "Still from UGC Ad 03"
+      },
+      "preview": {
+        "mp4": "/previews/ugc-short2.mp4",
+        "webm": "/previews/ugc-short2.webm"
+      },
+      "featured": true,
+      "order": 17,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "29pI3Zn5Kck"
+      }
+    },
+    {
+      "id": "ugc-short4",
+      "title": "UGC Ad 04",
+      "category": "ugc",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "UGC-style ad cut for the first-second hook and watch time.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 21,
+      "poster": {
+        "w640": "/posters/ugc-short4-640.webp",
+        "w1280": "/posters/ugc-short4-1280.webp",
+        "alt": "Still from UGC Ad 04"
+      },
+      "preview": {
+        "mp4": "/previews/ugc-short4.mp4",
+        "webm": "/previews/ugc-short4.webm"
+      },
+      "featured": false,
+      "order": 18,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "JabRwKBAZjA"
+      }
+    },
+    {
+      "id": "ugc-short6",
+      "title": "UGC Ad 05",
+      "category": "ugc",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "UGC-style ad cut for the first-second hook and watch time.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 22,
+      "poster": {
+        "w640": "/posters/ugc-short6-640.webp",
+        "w1280": "/posters/ugc-short6-1280.webp",
+        "alt": "Still from UGC Ad 05"
+      },
+      "preview": {
+        "mp4": "/previews/ugc-short6.mp4",
+        "webm": "/previews/ugc-short6.webm"
+      },
+      "featured": false,
+      "order": 20,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "zuelMmptpb4"
+      }
+    },
+    {
+      "id": "ugc-short7",
+      "title": "UGC Ad 06",
+      "category": "ugc",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "UGC-style ad cut for the first-second hook and watch time.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 42,
+      "poster": {
+        "w640": "/posters/ugc-short7-640.webp",
+        "w1280": "/posters/ugc-short7-1280.webp",
+        "alt": "Still from UGC Ad 06"
+      },
+      "preview": {
+        "mp4": "/previews/ugc-short7.mp4",
+        "webm": "/previews/ugc-short7.webm"
+      },
+      "featured": false,
+      "order": 21,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "WLzArKqjyJw"
+      }
     }
   ]
 }

@@ -30,7 +30,7 @@ export type Environment = {
 export const canAutoPreview = ({ reducedMotion, connection }: Environment): boolean => {
   if (reducedMotion) return false;
   if (connection?.saveData) return false;
-  return !["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+  return !["slow-2g", "2g"].includes(connection?.effectiveType ?? "");
 };
 
 export const pickSource = (el: PlayableVideo, sources: VideoSources): string =>

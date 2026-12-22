@@ -1,45 +1,18 @@
-import type { Aspect } from "@/lib/types";
+import type { FilmShot } from "@/lib/reels";
 
-export type TimelineClip = {
-  id: string;
-  title: string;
-  label: string;
-  category: string;
-  aspect: Aspect;
-  durationSec: number;
-  seed: number;
-  poster: { w640: string; w1280: string; alt: string } | null;
-  preview: { mp4: string; webm?: string } | null;
+export type PlacedShot = FilmShot & { track: "V1" | "V2"; x: number; width: number };
+
+const PX_PER_SEC = 50;
+
+export const placeShots = (shots: FilmShot[]) => {
+  const placed: PlacedShot[] = shots.map((s, i) => ({ ...s, track: i % 2 === 0 ? "V1" : "V2", x: s.at * PX_PER_SEC, width: s.sec * PX_PER_SEC }));
+  const seconds = shots.reduce((sum, s) => sum + s.sec, 0);
+  return { placed, seconds, width: Math.max(seconds * PX_PER_SEC, 1) };
 };
 
-export type PlacedClip = TimelineClip & { track: "V1" | "V2"; x: number; width: number; startSec: number };
-
-const GAP = 6;
-
-export const clipWidth = (sec: number) => Math.round(Math.min(Math.max(Math.sqrt(sec) * 28, 140), 440));
-
-export const placeClips = (clips: TimelineClip[]) => {
-  let x = 0;
-  let sec = 0;
-  const placed: PlacedClip[] = clips.map((c, i) => {
-    const width = clipWidth(c.durationSec);
-    const p: PlacedClip = { ...c, track: i % 2 === 0 ? "V1" : "V2", x, width, startSec: sec };
-    x += width + GAP;
-    sec += c.durationSec;
-    return p;
-  });
-  return { placed, width: Math.max(x - GAP, 1), seconds: sec };
-};
-
-export const clipAt = (placed: PlacedClip[], px: number) => {
-  for (let i = placed.length - 1; i >= 0; i -= 1) if (px >= placed[i].x) return i;
+export const shotAt = (shots: FilmShot[], sec: number) => {
+  for (let i = shots.length - 1; i >= 0; i -= 1) if (sec >= shots[i].at) return i;
   return 0;
 };
 
-export const secondsAt = (placed: PlacedClip[], px: number) => {
-  const c = placed[clipAt(placed, px)];
-  const t = Math.min(Math.max((px - c.x) / c.width, 0), 1);
-  return c.startSec + t * c.durationSec;
-};
-
-export const centerOf = (c: PlacedClip, total: number) => (c.x + c.width / 2) / total;
+export const secondsAt = (px: number) => px / PX_PER_SEC;
