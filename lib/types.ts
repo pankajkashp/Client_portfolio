@@ -1,4 +1,4 @@
-export type Category = "microdrama" | "ugc" | "launch" | "feature";
+export type Category = "microdrama" | "ugc" | "longform" | "feature";
 
 
 export type Aspect = "16:9" | "9:16" | "1:1";

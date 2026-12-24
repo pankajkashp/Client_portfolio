@@ -23,7 +23,10 @@ export const Footer = () => (
       <div className="grid gap-2 md:justify-items-end">
         <p className="font-mono text-label uppercase text-steel">© 2026 {site.name} · {site.basedIn}</p>
         <p className="font-mono text-label uppercase text-steel">
-          Portfolio created by <span className="text-brass">Pankaj</span>
+          Portfolio created by{" "}
+          <a href="https://www.pankajkashyap.me" className="inline-flex min-h-6 items-center text-brass underline decoration-brass/50 underline-offset-4 hover:text-paper" rel="noopener" target="_blank">
+            Pankaj
+          </a>
         </p>
       </div>
     </div>

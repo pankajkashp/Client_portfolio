@@ -19,8 +19,8 @@ export const testimonials = trustData.testimonials as Testimonial[];
 
 export const categoryLabels: Record<Category, string> = {
   microdrama: "Micro Drama",
-  ugc: "UGC",
-  launch: "Launch Video",
+  ugc: "UGC Ads",
+  longform: "Long Form",
   feature: "Feature Video",
 };
 

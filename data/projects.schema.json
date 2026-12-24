@@ -43,7 +43,7 @@
             "minLength": 1
           },
           "category": {
-            "enum": ["microdrama", "ugc", "launch", "feature"]
+            "enum": ["microdrama", "ugc", "longform", "feature"]
           },
           "year": {
             "type": "integer",

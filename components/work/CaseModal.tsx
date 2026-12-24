@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { Player } from "@/components/player/Player";
 import { Icon, Poster } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { categoryLabels } from "@/lib/content";
 import { getLenis } from "@/lib/lenis";
 import { quietPreviews } from "@/lib/video-controller";
 import { posterFor, videoFor } from "@/lib/media";
@@ -62,7 +63,8 @@ export const CaseModal = ({ project, projects }: { project: Project | null; proj
         <div className="grid min-h-full grid-rows-[auto_1fr]">
           <div className="flex min-h-16 items-center justify-between gap-4 px-(--gutter)">
             <h2 id="case-title" className="truncate font-display text-[1.25rem] font-extrabold uppercase leading-none md:text-[1.5rem]">
-              {project.title}
+              {categoryLabels[project.category]}
+              <span className="sr-only">, {project.title}</span>
             </h2>
             <div className="flex shrink-0 items-center gap-1">
               {siblings.length > 1 ? (

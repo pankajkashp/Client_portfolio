@@ -10,13 +10,15 @@ export type Format = "short" | "long";
 
 export const formatOf = (p: Project): Format => (p.aspect === "16:9" ? "long" : "short");
 
+const covers: Partial<Record<Category, string>> = { microdrama: "microdrama-4" };
+
 const formatLabels: Record<Format, string> = { short: "Short form", long: "Long form" };
 
 export const CategoryTabs = ({ used, projects, active, onPick }: { used: Category[]; projects: Project[]; active: Category; onPick: (c: Category) => void }) => (
   <div role="group" aria-label="Pick a work type" className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">
     {used.map((c) => {
       const items = projects.filter((p) => p.category === c);
-      const face = items.find((p) => p.aspect === "16:9") ?? items[0];
+      const face = items.find((p) => p.id === covers[c]) ?? items[0];
       const on = c === active;
       return (
         <button
@@ -31,7 +33,7 @@ export const CategoryTabs = ({ used, projects, active, onPick }: { used: Categor
         >
           <span aria-hidden="true" className="relative block h-20 w-full overflow-hidden md:h-36">
             <span className={cn("absolute inset-0 transition-[opacity,scale] duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 motion-reduce:transition-none", on ? "opacity-100" : "opacity-75")}>
-              <Poster seed={face.order} aspect="16:9" src={posterFor(face)} sizes="(min-width: 768px) 33vw, 100vw" className="!aspect-auto size-full" />
+              <Poster seed={face.order} aspect="16:9" src={posterFor(face)} sizes="(min-width: 768px) 33vw, 100vw" className={cn("!aspect-auto size-full", covers[c] && "[&_img]:object-[50%_18%]")} />
             </span>
             <span className={cn("absolute right-2 top-2 px-2 py-1 font-mono text-label", on ? "bg-brass text-ink" : "bg-ink/80 text-paper")}>
               {items.length} {items.length === 1 ? "video" : "videos"}

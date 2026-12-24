@@ -20,7 +20,7 @@ Read this file fully at the start of every session. Then read the doc that match
 
 A vintage film-studio world, dark. 3D is a mix, not the whole site:
 - Hero: one wide film-still photo of Piyush at work, no canvas.
-- Selected Work: 3 picture tabs (Micro Drama, UGC, Launch Video), 4-column grid. Feature Video is hidden site-wide in `lib/content.ts` (client request, 2026-12-24). Micro Drama opens on Short form, Long form is a second tab. Doors, About and Process were removed (client request, 2026-12-22).
+- Selected Work: 3 picture tabs (Micro Drama, UGC Ads, Long Form), 4-column grid, no video names under cards. Feature Video is hidden site-wide in `lib/content.ts` (client request, 2026-12-24). Micro Drama and UGC are vertical only. Long Form holds launch films and the wide micro drama film (client request, 2026-12-25). Doors, About and Process were removed (client request, 2026-12-22).
 - Every other section: same cinematic language with light depth (CSS 3D tilt, parallax, film-frame borders). No heavy canvas.
 - Navbar carries a ruler that fills with scroll and shows the percent. Timeline section removed (client request, 2026-12-24).
 - Work grid is the main proof. Many videos. See PERFORMANCE.md video rules.
@@ -39,7 +39,7 @@ A vintage film-studio world, dark. 3D is a mix, not the whole site:
 
 ## Categories
 
-Micro Drama, UGC, Launch Video. Videos are YouTube Unlisted, linked with `npm run yt -- <playlist link>`.
+Micro Drama, UGC Ads, Long Form. Videos are YouTube Unlisted, linked with `npm run yt -- <playlist link>`.
 
 ## Stack
 

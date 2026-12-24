@@ -69,12 +69,7 @@ export const ProjectCard = ({ project, bare = false }: { project: Project; bare?
           </span>
         </a>
       </FilmFrame>
-      {bare ? null : (
-        <div className="flex items-start justify-between gap-4 px-2">
-          <h3 className="font-display text-[clamp(1.25rem,1.7vw,1.625rem)] font-extrabold uppercase leading-none">{project.title}</h3>
-          {project.placeholder ? <Tag className="!px-1.5 !py-0.5 text-[10px]">Sample</Tag> : null}
-        </div>
-      )}
+      {!bare && project.placeholder ? <Tag className="ml-2 justify-self-start !px-1.5 !py-0.5 text-[10px]">Sample</Tag> : null}
     </article>
   );
 };

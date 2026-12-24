@@ -62,9 +62,10 @@ export const SpiralGallery = ({ frames }: { frames: SpiralFrame[] }) => {
         <button type="button" onClick={() => open(current.id)} className="group grid min-h-12 min-w-0 justify-items-center gap-1 text-center">
           <span className="font-display text-[1.5rem] font-extrabold uppercase leading-none transition-colors duration-200 group-hover:text-brass md:text-[2rem]" aria-live="polite">
             <span className="sr-only">Watch </span>
-            {current.title}
+            {current.label}
+            <span className="sr-only">, {current.title}</span>
           </span>
-          <Label>{current.label}</Label>
+          <Label>Click to play</Label>
         </button>
         <button type="button" aria-label="Next video" onClick={() => step(1)} className={round}>
           <Icon name="next" className="size-4" />

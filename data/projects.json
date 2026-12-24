@@ -4,7 +4,7 @@
     {
       "id": "launch-video",
       "title": "Launch Film 01",
-      "category": "launch",
+      "category": "longform",
       "year": 2026,
       "role": "Editor",
       "tools": [
@@ -37,7 +37,7 @@
     {
       "id": "launch-video1",
       "title": "Launch Film 02",
-      "category": "launch",
+      "category": "longform",
       "year": 2026,
       "role": "Editor",
       "tools": [
@@ -70,7 +70,7 @@
     {
       "id": "launch-video2",
       "title": "Launch Film 03",
-      "category": "launch",
+      "category": "longform",
       "year": 2026,
       "role": "Editor",
       "tools": [
@@ -103,7 +103,7 @@
     {
       "id": "launch-video3",
       "title": "Launch Film 04",
-      "category": "launch",
+      "category": "longform",
       "year": 2026,
       "role": "Editor",
       "tools": [
@@ -300,8 +300,8 @@
     },
     {
       "id": "microdrama-long",
-      "title": "Micro Drama 05",
-      "category": "microdrama",
+      "title": "Micro Drama Film",
+      "category": "longform",
       "year": 2026,
       "role": "Editor",
       "tools": [
@@ -317,7 +317,7 @@
       "poster": {
         "w640": "/posters/microdrama-long-640.webp",
         "w1280": "/posters/microdrama-long-1280.webp",
-        "alt": "Still from Micro Drama 05"
+        "alt": "Still from Micro Drama Film"
       },
       "preview": {
         "mp4": "/previews/microdrama-long.mp4",
@@ -333,7 +333,7 @@
     },
     {
       "id": "microdrama-short",
-      "title": "Micro Drama 06",
+      "title": "Micro Drama 05",
       "category": "microdrama",
       "year": 2026,
       "role": "Editor",
@@ -350,7 +350,7 @@
       "poster": {
         "w640": "/posters/microdrama-short-640.webp",
         "w1280": "/posters/microdrama-short-1280.webp",
-        "alt": "Still from Micro Drama 06"
+        "alt": "Still from Micro Drama 05"
       },
       "preview": {
         "mp4": "/previews/microdrama-short.mp4",
@@ -366,7 +366,7 @@
     },
     {
       "id": "microdrama-short1",
-      "title": "Micro Drama 07",
+      "title": "Micro Drama 06",
       "category": "microdrama",
       "year": 2026,
       "role": "Editor",
@@ -383,7 +383,7 @@
       "poster": {
         "w640": "/posters/microdrama-short1-640.webp",
         "w1280": "/posters/microdrama-short1-1280.webp",
-        "alt": "Still from Micro Drama 07"
+        "alt": "Still from Micro Drama 06"
       },
       "preview": {
         "mp4": "/previews/microdrama-short1.mp4",
@@ -399,7 +399,7 @@
     },
     {
       "id": "microdrama-short2",
-      "title": "Micro Drama 08",
+      "title": "Micro Drama 07",
       "category": "microdrama",
       "year": 2026,
       "role": "Editor",
@@ -416,7 +416,7 @@
       "poster": {
         "w640": "/posters/microdrama-short2-640.webp",
         "w1280": "/posters/microdrama-short2-1280.webp",
-        "alt": "Still from Micro Drama 08"
+        "alt": "Still from Micro Drama 07"
       },
       "preview": {
         "mp4": "/previews/microdrama-short2.mp4",
@@ -626,6 +626,72 @@
       "video": {
         "kind": "youtube",
         "id": "WLzArKqjyJw"
+      }
+    },
+    {
+      "id": "ugc-short8",
+      "title": "UGC Ad 07",
+      "category": "ugc",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "UGC-style ad cut for the first-second hook and watch time.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 57,
+      "poster": {
+        "w640": "/posters/ugc-short8-640.webp",
+        "w1280": "/posters/ugc-short8-1280.webp",
+        "alt": "Still from UGC Ad 07"
+      },
+      "preview": {
+        "mp4": "/previews/ugc-short8.mp4",
+        "webm": "/previews/ugc-short8.webm"
+      },
+      "featured": false,
+      "order": 22,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "jKOV0SVdFh8"
+      }
+    },
+    {
+      "id": "ugc-short9",
+      "title": "UGC Ad 08",
+      "category": "ugc",
+      "year": 2026,
+      "role": "Editor",
+      "tools": [
+        "Editing",
+        "Captions",
+        "Sound design"
+      ],
+      "client": null,
+      "summary": "UGC-style ad cut for the first-second hook and watch time.",
+      "result": null,
+      "aspect": "9:16",
+      "durationSec": 35,
+      "poster": {
+        "w640": "/posters/ugc-short9-640.webp",
+        "w1280": "/posters/ugc-short9-1280.webp",
+        "alt": "Still from UGC Ad 08"
+      },
+      "preview": {
+        "mp4": "/previews/ugc-short9.mp4",
+        "webm": "/previews/ugc-short9.webm"
+      },
+      "featured": false,
+      "order": 23,
+      "placeholder": false,
+      "video": {
+        "kind": "youtube",
+        "id": "N805LxnFj9E"
       }
     }
   ]

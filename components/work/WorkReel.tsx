@@ -18,7 +18,7 @@ const Shelf = ({ items, className }: { items: Project[]; className: string }) =>
   const list = useFlutter<HTMLUListElement>();
   if (!items.length) return null;
   return (
-    <ul ref={list} className={cn("grid gap-x-3 gap-y-8 md:gap-x-5 md:gap-y-10", className)}>
+    <ul ref={list} className={cn("grid gap-3 md:gap-5", className)}>
       {items.map((p) => (
         <li key={p.id} className="origin-center [transform:skewY(var(--flutter,0deg))] motion-reduce:transform-none">
           <ProjectCard project={p} />
