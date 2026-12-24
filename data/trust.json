@@ -1,4 +1,5 @@
 {
+  "brandCount": 15,
   "clients": [
     {
       "id": "foxelli-group",
@@ -23,65 +24,61 @@
       "work": "",
       "logo": null,
       "placeholder": false
+    },
+    {
+      "id": "nooro",
+      "name": "Nooro",
+      "country": "",
+      "work": "",
+      "logo": null,
+      "placeholder": false
     }
   ],
   "testimonials": [
     {
-      "id": "quote-01",
-      "quote": "SAMPLE: The longest review goes here, two or three sentences on how the edit changed the result, in the client's own words.",
-      "name": "Client name",
-      "role": "Role",
-      "company": "Company",
-      "country": "US",
-      "rating": 5,
+      "id": "nooro",
+      "quote": "He used AI really well. The consistency is strong, and the hooks are great too.",
+      "name": "",
+      "role": "AI video",
+      "company": "Nooro",
+      "country": "",
+      "rating": null,
+      "project": null,
+      "url": null,
+      "placeholder": false
+    },
+    {
+      "id": "frnd",
+      "quote": "Excellent with his skills.",
+      "name": "",
+      "role": "HR team",
+      "company": "Frnd",
+      "country": "",
+      "rating": null,
+      "project": null,
+      "url": null,
+      "placeholder": false
+    },
+    {
+      "id": "foxelli-group",
+      "quote": "The direction, the script and the creativity in the micro drama were excellent.",
+      "name": "",
+      "role": "Micro drama",
+      "company": "Foxelli Group",
+      "country": "",
+      "rating": null,
       "project": null,
       "url": null,
       "placeholder": true
     },
     {
-      "id": "quote-02",
-      "quote": "SAMPLE: A short line about speed, communication or taste.",
-      "name": "Client name",
-      "role": "Role",
-      "company": "Company",
-      "country": "IN",
-      "rating": 5,
-      "project": null,
-      "url": null,
-      "placeholder": true
-    },
-    {
-      "id": "quote-03",
-      "quote": "SAMPLE: A short line about the numbers after the video went live.",
-      "name": "Client name",
-      "role": "Role",
-      "company": "Company",
-      "country": "US",
-      "rating": 5,
-      "project": null,
-      "url": null,
-      "placeholder": true
-    },
-    {
-      "id": "quote-04",
-      "quote": "SAMPLE: A line about turnaround time and how revisions were handled.",
-      "name": "Client name",
-      "role": "Role",
-      "company": "Company",
-      "country": "UK",
-      "rating": 5,
-      "project": null,
-      "url": null,
-      "placeholder": true
-    },
-    {
-      "id": "quote-05",
-      "quote": "SAMPLE: A line about the hook, pacing or why they came back for the next project.",
-      "name": "Client name",
-      "role": "Role",
-      "company": "Company",
-      "country": "IN",
-      "rating": 5,
+      "id": "incubator-lab-ai",
+      "quote": "The video got a lot of views. The scenes are perfectly aligned and the creativity is great.",
+      "name": "",
+      "role": "AI video",
+      "company": "Incubator Lab AI",
+      "country": "",
+      "rating": null,
       "project": null,
       "url": null,
       "placeholder": true

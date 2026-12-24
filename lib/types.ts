@@ -49,7 +49,7 @@ export type Site = {
   loops: { portal: Loop };
 };
 
-export type Loop = { mp4: string; poster: string };
+export type Loop = { mp4: string; poster: string; phonePoster: string };
 
 export type HeroPhoto = { src: string | null; map?: string; relief?: string | null; alt: string; placeholder: boolean };
 

@@ -18,9 +18,9 @@ export const Spiral = () => (
   <section id="spiral" aria-labelledby="spiral-title" className="overflow-hidden border-t border-ink-line pt-[clamp(3.5rem,6vw,5.5rem)] pb-4">
     <Container className="flex flex-wrap items-end justify-between gap-4">
       <div className="grid gap-4">
-        <Label tone="brass">One more look</Label>
+        <Label tone="brass">Every frame plays</Label>
         <h2 id="spiral-title" className="text-h2">
-          Spin the <span className="accent">reel.</span>
+          Pick a frame, <span className="accent">any frame.</span>
         </h2>
       </div>
       <Label className="hidden md:inline">Drag to spin · Click to play</Label>

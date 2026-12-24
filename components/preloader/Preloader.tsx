@@ -152,7 +152,7 @@ export const Preloader = () => {
         </div>
         <div className="grid gap-1 border border-t-0 border-paper/80 bg-ink-raised px-5 py-5">
           <span className="font-display text-[clamp(1.75rem,6vw,2.75rem)] font-extrabold uppercase leading-none">Piyush Upadhyay</span>
-          <span className="font-mono text-label uppercase text-brass">Cut to the feeling.</span>
+          <span className="font-mono text-label uppercase text-brass">Turning potential into brands.</span>
         </div>
       </figure>
 

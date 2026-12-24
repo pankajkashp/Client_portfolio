@@ -353,10 +353,11 @@ html[data-intro="skip"] #preloader {
 }
 
 .hero-line {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
 }
 
 .hero-word {
@@ -366,6 +367,17 @@ html[data-intro="skip"] #preloader {
 .hero-outline {
   color: transparent;
   -webkit-text-stroke: 1px rgba(233, 226, 211, 0.55);
+}
+
+.hero-shot {
+  mask-image: linear-gradient(to bottom, black 58%, transparent);
+}
+
+@media (min-width: 1024px) {
+  .hero-shot {
+    mask-image: linear-gradient(to right, transparent, black 24%), linear-gradient(to bottom, black 76%, transparent);
+    mask-composite: intersect;
+  }
 }
 
 .hero-beam {
@@ -565,4 +577,71 @@ html[data-intro="skip"] #preloader {
   inset: 0;
   background: var(--ink);
   opacity: 0;
+}
+
+.scroll-scale {
+  --p: 0;
+}
+
+.scroll-ticks {
+  background-image: linear-gradient(90deg, rgba(233, 226, 211, 0.3) 1px, transparent 1px);
+  background-size: 2% 100%;
+}
+
+.scroll-ticks-near {
+  background-image: linear-gradient(90deg, var(--brass) 1px, transparent 1px);
+  mask-image: radial-gradient(90px 28px at calc(var(--p) * 100%) 100%, black 30%, transparent);
+}
+
+.scroll-fill {
+  transform: scaleX(var(--p));
+}
+
+.scroll-head {
+  left: calc(var(--p) * 100%);
+  transform: translateX(calc(var(--p) * -100%));
+}
+
+@media (min-width: 768px) {
+  .scroll-ticks {
+    background-size: 1% 100%;
+  }
+}
+
+.number-roll {
+  transform: translateY(0);
+  transition: transform 1.5s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--i) * 140ms);
+}
+
+.number-row[data-on="true"] .number-roll {
+  transform: translateY(calc(var(--to) * -1em));
+}
+
+.number-plus {
+  opacity: 0;
+  scale: 0.4;
+  transition: opacity 0.4s ease-out 1.3s, scale 0.4s ease-out 1.3s;
+}
+
+.number-row[data-on="true"] .number-plus {
+  opacity: 1;
+  scale: 1;
+}
+
+.number-cell {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--c) * 1300ms);
+}
+
+.number-row[data-on="true"] .number-cell {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number-roll,
+  .number-plus,
+  .number-cell {
+    transition: none;
+  }
 }

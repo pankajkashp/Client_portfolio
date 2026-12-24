@@ -96,6 +96,7 @@ Received (2026-12-07, supplied by Piyush, own photos):
 |---|---|---|---|
 | `piyush-01-{400,800,1600}.webp` | `assets-src/photos/01-portrait.png` | Hero portrait frame, About (08) | Transparent cutout flattened on ink |
 | `piyush-02-{400,800,1600}.webp` | `assets-src/photos/02-desk.png` | About lead frame (07A) | Screens show generic editing UI, no readable brand at web size |
+| `piyush-studio-{phone,tablet,wide}.webp` | `assets-src/ref/person.png` | Hero | Supplied by client 2026-12-24, graded by `scripts/grade-hero.mjs` |
 
 Placeholder: until photos arrive, use ink-raised box with frame brackets and text "PHOTO 07A". Never use stock people.
 

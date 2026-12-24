@@ -71,7 +71,7 @@ timecode:   mono tabular-nums
 ```
 
 Rules:
-- One italic serif accent word per heading at most. Example: "Cut to the *feeling.*"
+- One italic serif accent word per heading at most. Example: "Turning potential into *brands.*"
 - Titles uppercase in Big Shoulders. No title in serif except accent words.
 - Never center long paragraphs. Max measure 60ch.
 - Numbers always tabular mono.
@@ -122,10 +122,10 @@ Moves:
 - Reduced motion: no tilt, no parallax, no hinge animation (door cross-fades), reveals become 200ms opacity.
 
 ### Signature effects (chosen from the reference reel, see docs/EFFECTS.md)
-- **Letter Portal (5b):** after the hero, the word FEELING fills the screen with the reel showing through the letters. Scroll zooms through the stem of the I into the reel, which becomes the Showreel section. Desktop: 220vh pinned. Mobile: 160vh, smaller zoom. Reduced motion: no pin, word then reel.
+- **Letter Portal (5b):** after the hero, the word POTENTIAL fills the screen with the reel showing through the letters. Scroll zooms through the stem of the I into the reel, which becomes the Showreel section. Desktop: 220vh pinned. Mobile: 160vh, smaller zoom. Reduced motion: no pin, word then reel.
 - **Raw to Graded lens (5f):** in About/Process, a frame shown flat (LOG look). The cursor (or drag on mobile) opens a soft round lens that shows the graded frame. Needs one raw + graded frame pair from the client; placeholder uses a CSS desaturate filter on the same poster. Built (5f): `components/process/GradeLens.tsx`, data in `site.json` → `grade` (raw, graded, alt). Fine pointer: soft lens follows the cursor. Touch and reduced motion: before/after slider. "Show graded" button for keyboard.
 - **Film flutter (5d):** work cards skew up to 3deg with scroll velocity (Lenis), spring back. Off for reduced motion.
-- **Film tunnel (5g, desktop only):** a 1.2 s warp through work posters as the entry to Selected Work. Only if budgets allow. Built (5g): CSS 3D rings of 18 posters in a 150svh sticky band (`components/work/FilmTunnel.tsx`), ends on "Roll tape.". Nav links to #work skip it. Hidden on mobile and reduced motion.
+- **Film tunnel (5g, desktop only):** a 1.2 s warp through work posters as the entry to Selected Work. Only if budgets allow. Built (5g): CSS 3D rings of 18 posters in a 150svh sticky band (`components/work/FilmTunnel.tsx`), ends on "Tools in. Story out." with 8 generic tool tiles (`ToolRow.tsx`), static on mobile and reduced motion. Nav links to #work skip it. The tunnel itself is hidden on mobile and reduced motion.
 - **Polish (5g):** count-up stats (`CountUp`), `.tc-flicker` on timecodes, `.light-leak` on hero and preloader, door sounds synthesized with Web Audio in `lib/sfx.ts` (0 KB files, sound OFF by default).
 - **Gear backdrop (5d):** line-art set props (camera, lens, battery, card, mic, headphones, canister, safe-area marks, waveform, tripod, slate, monitor) behind ink sections at 11% paper / 16% brass. Generic shapes, no brands. Drifts 60px with scroll (CSS view timeline), static on reduced motion. Fewer on mobile. Code: `components/backdrop/`.
 Skipped: Gravity, Flavor Spin, Page Road, Exploded View (off-brand or over budget).
@@ -139,12 +139,7 @@ Skipped: Gravity, Flavor Spin, Page Road, Exploded View (off-brand or over budge
 
 ## 8. Cursor
 
-Desktop only, fine pointer only.
-- Default: small viewfinder frame (24px, four corner brackets, paper). Follows with 80ms smoothing.
-- Over doors and ProjectCards: frame grows to 56px, REC dot (red, blinks 1s) and label "OPEN" or "PLAY" in mono.
-- Over text links: brackets close in to the text.
-- System cursor stays visible on form fields and when `prefers-reduced-motion`.
-- Touch devices: no custom cursor.
+Desktop, fine pointer only. A 12px brass dot that sits exactly under the pointer, no trailing. Over links, buttons and cards it opens to a 40px ring. No boxes, no labels. System cursor stays on form fields, in dialogs and for reduced motion. Touch: none.
 
 ## 9. Imagery and 3D look
 
@@ -165,7 +160,7 @@ Screen effects (cheap, not postprocessing):
 ## 10. Copy tone
 
 Short, dry, confident. Film vocabulary used lightly.
-- Hero: "Cut to the *feeling.*" / "Video editor & AI video, working worldwide."
+- Hero: "Turning potential into *brands.*" / "Video editor & AI video, working worldwide."
 - CTA: "Book a project"
 - Doors label: "Step inside"
 - Work: "Selected work"
@@ -179,11 +174,12 @@ Short, dry, confident. Film vocabulary used lightly.
 ## 11. Section layouts
 
 ### Preloader (about 2.2s, min 1.8 max 3.0 tied to real load)
-Black. Timecode `00:00:00:00` and REC dot top-left. Leader circle sweep with crosshair, 3, 2, 1 flick. Slate claps with "PIYUSH UPADHYAY / CUT TO THE FEELING." White flash, hero rack-focuses into view. SVG + CSS + GSAP only. Plays on every full page load (client request, 2026-12-07). Skip button always. Reduced motion: simple fade, sound off.
+Black. Timecode `00:00:00:00` and REC dot top-left. Leader circle sweep with crosshair, 3, 2, 1 flick. Slate claps with "PIYUSH UPADHYAY / TURNING POTENTIAL INTO BRANDS." White flash, hero rack-focuses into view. SVG + CSS + GSAP only. Plays on every full page load (client request, 2026-12-07). Skip button always. Reduced motion: simple fade, sound off.
 
-### Hero (3D canvas 1)
-Desktop: left 7 columns headline (display-xl, mask reveal), sub-line, two CTAs ("Watch the reel", "Book a project"). Right: canvas with reel and clapperboard floating at depth, soft key light brass, cursor parallax. Behind: dimmed showreel loop (poster first). Bottom-left: scroll cue with timecode. Portrait of Piyush in a viewfinder frame with REC overlay, bottom-right.
-Mobile: poster + headline first (LCP), canvas below headline at 60vh with one prop (reel), tilt via drag. Portrait moves to About.
+### Hero
+Desktop: the studio photo fills the full width, toned towards ink and brass with natural skin, dark empty left third for text, fading into ink at the bottom. Name and city label, headline, sub-line, two CTAs and client names sit on the dark left side and never cross the face. No frame, HUD, props or canvas over the photo.
+Mobile and portrait tablet: photo on top, cropped to Piyush and the mic, fading into the headline below.
+Photo is made by `scripts/grade-hero.mjs`.
 
 ### Showreel + stats
 Large 16:9 reel card, click opens player. Beside it: 3 count-up stats (placeholders flagged in data: projects delivered, years, countries). No fake client logos.
@@ -209,8 +205,8 @@ Sticky section. Top: program monitor (16:9, safe-area guides, timecode). Below: 
 Mobile: monitor sticky at top, tracks become a vertical list of clips, tap a clip to load it. No horizontal scroll hijack.
 Built (5e): CSS sticky inside a 320svh wrapper, no GSAP pin, Lenis stays the only scroll owner. Playhead fixed at 38% of the track area, tracks slide under it. Drag on tracks, click a clip, arrows and Space all seek by scrolling the page. Clip widths: sqrt(seconds) x 28, 140 to 440 px. Monitor preview starts 350 ms after the clip settles; a tap on Play forces it even on slow networks. Reduced motion: no tall wrapper, clicks and keys move the playhead directly, no autoplay.
 
-### From the edit bay (client words)
-2 or 3 quotes, Instrument Serif body-l, name + role + country in mono, a small slate tag "TAKE 0N". No photos of clients unless provided. Hidden entirely if no real quote with permission exists. Placeholders are marked SAMPLE and never ship.
+### What clients say
+Compact paper-coloured band between the dark sections, so it stands out without being tall. Up to 4 short quotes, Instrument Serif, company in display, role in mono, "TAKE 0N" on top. No stars unless the client gave a rating. Entries with `placeholder: true` show a "Draft" tag in dev and never ship. Mobile: swipe row.
 
 ### About: Behind the cut
 Contact-sheet grid of Piyush's photos, one large portrait, two or three smaller. Short bio (3 to 4 sentences, serif body-l). Slate with Name / Role / Based in / Available. Philosophy line in display.

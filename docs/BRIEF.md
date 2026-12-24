@@ -12,7 +12,7 @@ Agencies, brands and creators outside India (US, UK, EU, Gulf, AUS). They scan o
 
 ## Voice
 
-- Tagline: **Cut to the *feeling.***
+- Tagline: **Turning potential into *brands.***
 - Sub-line: Video editor & AI video, working worldwide.
 - Tone: short, dry, confident. Film vocabulary used lightly. No "passionate", "seamless", "cutting-edge".
 

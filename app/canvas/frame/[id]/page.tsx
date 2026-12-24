@@ -6,9 +6,8 @@ import { Hero } from "@/components/hero/Hero";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { PreloaderFrames } from "@/components/preloader/PreloaderFrames";
-import { Showreel } from "@/components/showreel/Showreel";
+import { Numbers } from "@/components/numbers/Numbers";
 import { FilmStrip } from "@/components/strip/FilmStrip";
-import { Timeline } from "@/components/timeline/Timeline";
 import { Testimonials } from "@/components/trust/Testimonials";
 import { WorkedWith } from "@/components/trust/WorkedWith";
 import { WorkGrid } from "@/components/work/WorkGrid";
@@ -24,16 +23,15 @@ const frames: Record<string, ReactNode> = {
       <Hero />
     </>
   ),
-  showreel: (
+  numbers: (
     <>
-      <Showreel />
+      <Numbers />
       <FilmStrip label="Work film strip" />
     </>
   ),
   clients: <WorkedWith />,
   work: <WorkGrid />,
   "work-modal": <WorkGrid />,
-  timeline: <Timeline />,
   words: <Testimonials />,
   contact: (
     <>

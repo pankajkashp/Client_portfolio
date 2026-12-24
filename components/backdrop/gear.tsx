@@ -163,7 +163,7 @@ export const gear: Record<GearKind, { box: string; draw: ReactNode }> = {
         <rect x="16" y="70" width="168" height="90" />
         <path d="M16 100 H184 M16 130 H184 M72 100 V160 M128 100 V160" />
         <text x="24" y="92" style={mono} stroke="none" fill="currentColor">
-          PROD. CUT TO THE FEELING
+          PROD. POTENTIAL INTO BRANDS
         </text>
       </>
     ),

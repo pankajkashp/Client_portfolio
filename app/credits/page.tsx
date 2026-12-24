@@ -30,7 +30,7 @@ export default function CreditsPage() {
           ))}
         </dl>
         <Link href="/" className="font-mono text-label uppercase text-brass underline-offset-4 hover:underline">
-          Back to the reel
+          Back to the site
         </Link>
       </Container>
     </main>

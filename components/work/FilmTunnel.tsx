@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Poster } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import type { Aspect } from "@/lib/types";
+import { ToolRow, ToolTitle } from "./ToolRow";
 
 type TunnelFrame = { id: string; seed: number; aspect: Aspect; poster: { w640: string; w1280: string; alt: string } | null };
 
@@ -36,6 +37,7 @@ export const FilmTunnel = ({ frames }: { frames: TunnelFrame[] }) => {
     const r = rig.current;
     const t = title.current;
     if (!w || !r || !t) return;
+    const tools = [...t.querySelectorAll<HTMLElement>("[data-tool]")];
     let raf = 0;
     const read = () => {
       raf = 0;
@@ -44,8 +46,11 @@ export const FilmTunnel = ({ frames }: { frames: TunnelFrame[] }) => {
       const total = box.height - window.innerHeight;
       const p = total > 0 ? Math.min(Math.max(-box.top / total, 0), 1) : 0;
       r.style.transform = `translate3d(0,0,${(p * travel).toFixed(1)}px) rotateZ(${(p * 24).toFixed(2)}deg)`;
-      t.style.opacity = String(Math.min(Math.max((p - 0.55) / 0.3, 0), 1));
+      t.style.opacity = String(Math.min(Math.max((p - 0.35) / 0.25, 0), 1));
       t.style.transform = `scale(${(0.9 + p * 0.1).toFixed(3)})`;
+      tools.forEach((tool, i) => {
+        tool.style.opacity = String(Math.min(Math.max((p - 0.5 - i * 0.04) / 0.08, 0.12), 1));
+      });
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(read);
@@ -61,10 +66,10 @@ export const FilmTunnel = ({ frames }: { frames: TunnelFrame[] }) => {
   }, [travel]);
 
   return (
-    <div ref={wrap} aria-hidden="true" className="relative hidden h-[150svh] md:block motion-reduce:hidden">
+    <div ref={wrap} className="relative hidden h-[150svh] md:block motion-reduce:hidden">
       <div className="sticky top-0 h-svh overflow-hidden [perspective:900px]">
         <div className="absolute inset-0 bg-[radial-gradient(40%_40%_at_50%_50%,rgba(200,150,62,0.12),transparent_70%)]" />
-        <div ref={rig} className="absolute left-1/2 top-1/2 size-0 will-change-transform [transform-style:preserve-3d]">
+        <div ref={rig} aria-hidden="true" className="absolute left-1/2 top-1/2 size-0 will-change-transform [transform-style:preserve-3d]">
           {frames.map((f, i) => {
             const ring = Math.floor(i / PER_RING);
             const a = ((i % PER_RING) / PER_RING) * Math.PI * 2 + ring * 0.4;
@@ -85,11 +90,9 @@ export const FilmTunnel = ({ frames }: { frames: TunnelFrame[] }) => {
           })}
         </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_50%,transparent_40%,var(--ink)_95%)]" />
-        <div ref={title} className="absolute inset-0 grid place-content-center text-center opacity-0">
-          <span className="font-mono text-label uppercase tracking-[0.14em] text-brass">Next · the work</span>
-          <span className="mt-3 font-display text-display-l font-extrabold uppercase leading-none text-paper">
-            Roll <span className="accent normal-case">tape.</span>
-          </span>
+        <div ref={title} className="absolute inset-0 flex flex-col items-center justify-center gap-10 bg-[radial-gradient(48%_38%_at_50%_52%,var(--ink)_55%,transparent)] px-(--gutter) pt-18 opacity-0">
+          <ToolTitle />
+          <ToolRow className="w-full max-w-[960px]" />
         </div>
       </div>
     </div>

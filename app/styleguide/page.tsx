@@ -38,7 +38,7 @@ export default function StyleguidePage() {
       <Container className="grid gap-6 pt-18 pb-12 md:pt-28">
         <Label tone="brass">Styleguide</Label>
         <h1 className="text-display-xl">
-          Cut to the <span className="accent">feeling.</span>
+          Turning potential into <span className="accent">brands.</span>
         </h1>
         <p className="text-body-l text-paper-dim">
           Every token and component the site is allowed to use. Nothing outside this page ships.

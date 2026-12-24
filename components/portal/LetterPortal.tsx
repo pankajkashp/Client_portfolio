@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/env";
 import { PortalOpen } from "./portal-open";
 
-const WORD = "FEELING";
-const PORTAL_INDEX = 4;
+const WORD = "POTENTIAL";
+const PORTAL_INDEX = 6;
 
 type Fit = { fontSize: number; cx: number; cy: number; scale: number };
 
@@ -169,7 +169,7 @@ export const LetterPortal = ({ children }: { children: React.ReactNode }) => {
           </g>
         </svg>
         <div data-portal-meta className="pointer-events-none absolute inset-x-0 bottom-[8%] flex flex-col items-center gap-3 text-center">
-          <span className="font-mono text-label uppercase tracking-[0.14em] text-brass">Scroll · into the reel</span>
+          <span className="font-mono text-label uppercase tracking-[0.14em] text-brass">Scroll · step inside</span>
           <span className="h-10 w-px bg-paper-dim" />
         </div>
       </div>

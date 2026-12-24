@@ -5,9 +5,15 @@ import type { Category, Client, Project, Site, Testimonial } from "./types";
 
 export const site = siteData as unknown as Site;
 
-export const projects = [...(projectsData.projects as Project[])].sort((a, b) => a.order - b.order);
+const hiddenCategories: Category[] = ["feature"];
+
+export const projects = (projectsData.projects as Project[]).filter((p) => !hiddenCategories.includes(p.category)).sort((a, b) => a.order - b.order);
 
 export const clients = trustData.clients as Client[];
+
+export const brandCount = trustData.brandCount;
+
+export const moreBrands = Math.max(brandCount - clients.filter((c) => !c.placeholder).length, 0);
 
 export const testimonials = trustData.testimonials as Testimonial[];
 

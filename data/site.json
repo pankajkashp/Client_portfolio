@@ -1,7 +1,7 @@
 {
   "$schema": "./site.schema.json",
   "name": "Piyush Upadhyay",
-  "tagline": "Cut to the feeling.",
+  "tagline": "Turning potential into brands.",
   "subline": "Video editor & AI video, working worldwide.",
   "email": "upadhyaypiyush6591@gmail.com",
   "whatsapp": "+917275572180",
@@ -15,9 +15,9 @@
     {
       "id": "projects",
       "label": "Projects delivered",
-      "value": 0,
+      "value": 40,
       "suffix": "+",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "years",
@@ -29,8 +29,8 @@
     {
       "id": "countries",
       "label": "Countries",
-      "value": 2,
-      "suffix": "",
+      "value": 4,
+      "suffix": "+",
       "placeholder": false
     }
   ],
@@ -104,16 +104,17 @@
     "placeholder": true
   },
   "heroPhoto": {
-    "src": "/photos/piyush-dots.webp",
+    "src": "/photos/piyush-studio-wide.webp",
     "map": "/photos/piyush-cut-640.webp",
     "relief": "/photos/piyush-relief.webp",
-    "alt": "Piyush Upadhyay, video editor",
+    "alt": "Piyush Upadhyay in his edit studio",
     "placeholder": false
   },
   "loops": {
     "portal": {
       "mp4": "/loops/portal-intro.mp4",
-      "poster": "/loops/portal-intro.webp"
+      "poster": "/loops/portal-intro.webp",
+      "phonePoster": "/posters/microdrama-b-1280.webp"
     }
   }
 }

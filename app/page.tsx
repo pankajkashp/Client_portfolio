@@ -5,9 +5,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
 import { Portal } from "@/components/portal/Portal";
 import { Preloader } from "@/components/preloader/Preloader";
-import { Showreel } from "@/components/showreel/Showreel";
+import { Numbers } from "@/components/numbers/Numbers";
 import { Spiral } from "@/components/spiral/Spiral";
-import { Timeline } from "@/components/timeline/Timeline";
 import { Testimonials } from "@/components/trust/Testimonials";
 import { WorkedWith } from "@/components/trust/WorkedWith";
 import { WorkGrid } from "@/components/work/WorkGrid";
@@ -29,11 +28,10 @@ export default function Home() {
         <Backdrop />
         <Hero />
         <Portal />
-        <Showreel />
+        <Numbers />
         {showClients ? <WorkedWith /> : null}
         <WorkTunnel />
         <WorkGrid />
-        <Timeline />
         {showWords ? <Testimonials /> : null}
         <Spiral />
         <Contact />

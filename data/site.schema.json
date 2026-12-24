@@ -313,13 +313,17 @@
           "additionalProperties": false,
           "required": [
             "mp4",
-            "poster"
+            "poster",
+            "phonePoster"
           ],
           "properties": {
             "mp4": {
               "type": "string"
             },
             "poster": {
+              "type": "string"
+            },
+            "phonePoster": {
               "type": "string"
             }
           }

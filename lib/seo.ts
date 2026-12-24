@@ -1,8 +1,10 @@
 import { site } from "./content";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
-export const description = "Cut to the feeling. Piyush Upadhyay is a video editor and AI video maker in Noida, India, cutting reels, ads, motion graphics and short films for brands worldwide.";
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? (vercelHost ? `https://${vercelHost}` : "http://localhost:3000")).replace(/\/$/, "");
+
+export const description = "Turning potential into brands. Piyush Upadhyay is a video editor and AI video maker in Noida, India, cutting reels, ads, motion graphics and short films for brands worldwide.";
 
 export const jsonLd = () => ({
   "@context": "https://schema.org",

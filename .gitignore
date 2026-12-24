@@ -64,3 +64,5 @@ next-env.d.ts
 
 # dev-only fixture media
 /public/dev-media/
+
+/*.zip

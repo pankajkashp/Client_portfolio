@@ -13,7 +13,7 @@ export const formatOf = (p: Project): Format => (p.aspect === "16:9" ? "long" : 
 const formatLabels: Record<Format, string> = { short: "Short form", long: "Long form" };
 
 export const CategoryTabs = ({ used, projects, active, onPick }: { used: Category[]; projects: Project[]; active: Category; onPick: (c: Category) => void }) => (
-  <div role="group" aria-label="Pick a work type" className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+  <div role="group" aria-label="Pick a work type" className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">
     {used.map((c) => {
       const items = projects.filter((p) => p.category === c);
       const face = items.find((p) => p.aspect === "16:9") ?? items[0];
@@ -25,13 +25,13 @@ export const CategoryTabs = ({ used, projects, active, onPick }: { used: Categor
           aria-pressed={on}
           onClick={() => onPick(c)}
           className={cn(
-            "group relative flex flex-col overflow-hidden border text-left transition-[border-color,translate] duration-200 ease-out hover:-translate-y-1 active:translate-y-0 motion-reduce:transform-none",
+            "group relative flex flex-col overflow-hidden border text-left max-md:first:col-span-2 transition-[border-color,translate] duration-200 ease-out hover:-translate-y-1 active:translate-y-0 motion-reduce:transform-none",
             on ? "border-brass" : "border-paper/30 hover:border-brass",
           )}
         >
           <span aria-hidden="true" className="relative block h-20 w-full overflow-hidden md:h-36">
             <span className={cn("absolute inset-0 transition-[opacity,scale] duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 motion-reduce:transition-none", on ? "opacity-100" : "opacity-75")}>
-              <Poster seed={face.order} aspect="16:9" src={posterFor(face)} sizes="(min-width: 768px) 25vw, 50vw" className="!aspect-auto size-full" />
+              <Poster seed={face.order} aspect="16:9" src={posterFor(face)} sizes="(min-width: 768px) 33vw, 100vw" className="!aspect-auto size-full" />
             </span>
             <span className={cn("absolute right-2 top-2 px-2 py-1 font-mono text-label", on ? "bg-brass text-ink" : "bg-ink/80 text-paper")}>
               {items.length} {items.length === 1 ? "video" : "videos"}

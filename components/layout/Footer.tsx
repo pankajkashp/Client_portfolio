@@ -20,7 +20,12 @@ export const Footer = () => (
           </Link>
         </li>
       </ul>
-      <p className="font-mono text-label uppercase text-steel">© 2026 {site.name} · {site.basedIn}</p>
+      <div className="grid gap-2 md:justify-items-end">
+        <p className="font-mono text-label uppercase text-steel">© 2026 {site.name} · {site.basedIn}</p>
+        <p className="font-mono text-label uppercase text-steel">
+          Portfolio created by <span className="text-brass">Pankaj</span>
+        </p>
+      </div>
     </div>
   </footer>
 );

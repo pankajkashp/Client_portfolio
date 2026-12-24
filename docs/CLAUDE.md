@@ -11,7 +11,7 @@ Read this file fully at the start of every session. Then read the doc that match
 
 - Client: Piyush Upadhyay, video editor and AI video editor.
 - Audience: foreign clients (agencies, brands, creators). Site copy is English.
-- Tagline: "Cut to the feeling."
+- Tagline: "Turning potential into brands." (client request, 2026-12-24)
 - Sub-line: "Video editor & AI video, working worldwide."
 - Site type: cinematic, 3D-flavoured, video-heavy portfolio. Work must be shown first and shown well.
 - Goal: look like a $10K site. Follow the 8 points of "The $10K Checklist" (mapped in DESIGN.md).
@@ -19,30 +19,27 @@ Read this file fully at the start of every session. Then read the doc that match
 ## Concept
 
 A vintage film-studio world, dark. 3D is a mix, not the whole site:
-- Hero: strongest 3D landing (props, camera depth, showreel).
-- Selected Work: 4 picture tabs (Micro Drama, UGC, Launch Video, Feature Video), 4-column grid. Micro Drama opens on Short form, Long form is a second tab. Doors, About and Process were removed (client request, 2026-12-22).
+- Hero: one wide film-still photo of Piyush at work, no canvas.
+- Selected Work: 3 picture tabs (Micro Drama, UGC, Launch Video), 4-column grid. Feature Video is hidden site-wide in `lib/content.ts` (client request, 2026-12-24). Micro Drama opens on Short form, Long form is a second tab. Doors, About and Process were removed (client request, 2026-12-22).
 - Every other section: same cinematic language with light depth (CSS 3D tilt, parallax, film-frame borders). No heavy canvas.
-- Timeline section behaves like a real editor timeline.
+- Navbar carries a ruler that fills with scroll and shows the percent. Timeline section removed (client request, 2026-12-24).
 - Work grid is the main proof. Many videos. See PERFORMANCE.md video rules.
 
 ## Sections (order)
 
 0. Preloader
-1. Hero (3D dot-matrix portrait, reel and clapper in one canvas, clickable film strip, no video)
-2. Letter portal (FEELING)
-3. Showreel + stats
+1. Hero (full-width studio photo of Piyush, client supplied, headline on the dark left side, clickable film strip, no video, no 3D (client request, 2026-12-23))
+2. Letter portal (POTENTIAL; video on tablet and desktop, still frame on phones)
+3. Numbers (projects, years, countries: rolling digits and one frame per unit, no video (client request, 2026-12-24))
 4. Worked with (client name plates, trust strip)
-5. Roll tape tunnel, then Selected Work (tabs, grid, case-study modal)
-6. Timeline (one long-form film, scrubbed by scroll)
-7. From the edit bay (client words, hidden until real)
-8. Spin the reel (spiral gallery)
-9. Contact ("Book a project", WhatsApp, email, LinkedIn)
-
-Hero portrait relief: `npm run portrait` builds `piyush-relief.webp` (depth) and `piyush-dots.webp` (still) in `public/photos/`, landmarks are set for the current photo. Timeline film: `data/reels.json`, files in `public/loops/`.
+5. Tools tunnel ("Tools in. Story out.", generic editing tools, no software names), then Selected Work (tabs, grid, case-study modal)
+6. What clients say (paper band, only confirmed client words ship)
+7. Pick a frame, any frame (spiral gallery)
+8. Contact ("Book a project", WhatsApp, email, LinkedIn)
 
 ## Categories
 
-Micro Drama, UGC, Launch Video, Feature Video. Videos are YouTube Unlisted, linked with `npm run yt -- <playlist link>`.
+Micro Drama, UGC, Launch Video. Videos are YouTube Unlisted, linked with `npm run yt -- <playlist link>`.
 
 ## Stack
 

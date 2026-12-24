@@ -12,10 +12,12 @@ export default function OgPage() {
       <div className="relative z-10 flex items-center gap-3 font-mono text-[15px] uppercase tracking-[0.14em] text-paper">
         <span className="size-3 rounded-full bg-rec" /> 00:00:00:00 · Piyush Upadhyay
       </div>
-      <h1 className="relative z-10 mt-auto font-display text-[168px] font-extrabold uppercase leading-[0.84]">
-        Cut to the
+      <h1 className="relative z-10 mt-auto font-display text-[128px] font-extrabold uppercase leading-[0.84]">
+        Turning
         <br />
-        <span className="accent">feeling.</span>
+        potential
+        <br />
+        into <span className="accent">brands.</span>
       </h1>
       <p className="relative z-10 mt-8 font-mono text-[16px] uppercase tracking-[0.14em] text-brass">Video editor &amp; AI video · Working worldwide</p>
       <Grain opacity={0.1} />

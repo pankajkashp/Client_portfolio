@@ -40,8 +40,8 @@ export const PreloaderFrames = () => (
           open
           title="Piyush Upadhyay"
           fields={[
-            { label: "Scene", value: "Cut to" },
-            { label: "Take", value: "The feeling." },
+            { label: "Scene", value: "Into brands" },
+            { label: "Take", value: "Potential" },
           ]}
           className="w-[min(100%,340px)]"
         />
