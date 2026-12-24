@@ -1,3 +1,5 @@
+import { blobSource } from "./blob-source.ts";
+
 export type PlayableVideo = {
   src: string;
   paused: boolean;
@@ -42,7 +44,7 @@ const unload = (el: PlayableVideo): void => {
   el.load();
 };
 
-export const createVideoController = (): VideoController => {
+export const createVideoController = (resolve?: (src: string) => Promise<string>): VideoController => {
   let active: { id: string; stop: () => void } | null = null;
   const listeners = new Set<(id: string | null) => void>();
   const emit = () => listeners.forEach((fn) => fn(active?.id ?? null));
@@ -56,12 +58,15 @@ export const createVideoController = (): VideoController => {
 
   const request = async (id: string, el: PlayableVideo, sources: VideoSources) => {
     if (active && active.id !== id) active.stop();
-    active = { id, stop: () => unload(el) };
+    const mine = { id, stop: () => unload(el) };
+    active = mine;
     el.muted = true;
-    const src = pickSource(el, sources);
-    if (el.src !== src) el.src = src;
+    const picked = pickSource(el, sources);
     emit();
     try {
+      const src = resolve ? await resolve(picked) : picked;
+      if (active !== mine) return false;
+      if (el.src !== src) el.src = src;
       await el.play();
       return active?.id === id;
     } catch {
@@ -96,7 +101,7 @@ export const createVideoController = (): VideoController => {
   };
 };
 
-export const videoController = createVideoController();
+export const videoController = createVideoController(blobSource);
 
 export const bindPageVisibility = (controller: VideoController, doc: Pick<Document, "addEventListener" | "removeEventListener" | "visibilityState">): (() => void) => {
   const onChange = () => {

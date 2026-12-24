@@ -66,3 +66,6 @@ next-env.d.ts
 /public/dev-media/
 
 /*.zip
+
+# cloudflare local state
+/.wrangler/
