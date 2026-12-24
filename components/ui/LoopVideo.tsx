@@ -45,7 +45,7 @@ export const LoopVideo = ({ id, sources, className, desktopOnly = false, active 
       },
       { rootMargin: "-35% 0px -35% 0px" },
     );
-    const cancel = active ? whenIdle(() => io.observe(el), 1500) : () => {};
+    const cancel = active ? whenIdle(() => io.observe(el), 300) : () => {};
     const off = videoController.subscribe((current) => {
       if (current !== id) setPlaying(false);
       if (current === null) sync();

@@ -57,7 +57,7 @@ export const playLoopAudio = (src: string, video: HTMLVideoElement): (() => void
       if (stopped) return;
       buffer = decoded;
       start();
-      gain.gain.setTargetAtTime(0.7, ac.currentTime, 0.25);
+      gain.gain.setTargetAtTime(0.38, ac.currentTime, 0.25);
       video.addEventListener("timeupdate", onTime);
     })
     .catch(() => {});

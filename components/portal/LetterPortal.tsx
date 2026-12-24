@@ -103,7 +103,7 @@ export const LetterPortal = ({ children }: { children: React.ReactNode }) => {
     let inside = false;
     const gate = () => {
       const box = el.getBoundingClientRect();
-      const next = box.top <= 1 && box.bottom >= window.innerHeight - 1;
+      const next = box.top <= window.innerHeight * 0.45 && box.bottom >= window.innerHeight * 0.5;
       if (next === inside) return;
       inside = next;
       setOpen(next);

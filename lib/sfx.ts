@@ -36,8 +36,8 @@ export const shutter = () => {
   if (!soundOn()) return;
   const { ac, buffer } = audio();
   const t = ac.currentTime + 0.005;
-  burst(ac, buffer, t, 0.03, "highpass", 2600, 3400, 0.4);
-  burst(ac, buffer, t + 0.012, 0.05, "lowpass", 900, 300, 0.35);
-  burst(ac, buffer, t + 0.085, 0.035, "highpass", 2000, 2800, 0.3);
-  burst(ac, buffer, t + 0.095, 0.06, "lowpass", 700, 240, 0.28);
+  burst(ac, buffer, t, 0.03, "highpass", 2600, 3400, 0.22);
+  burst(ac, buffer, t + 0.012, 0.05, "lowpass", 900, 300, 0.2);
+  burst(ac, buffer, t + 0.085, 0.035, "highpass", 2000, 2800, 0.17);
+  burst(ac, buffer, t + 0.095, 0.06, "lowpass", 700, 240, 0.16);
 };
