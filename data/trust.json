@@ -69,7 +69,7 @@
       "rating": null,
       "project": null,
       "url": null,
-      "placeholder": true
+      "placeholder": false
     },
     {
       "id": "incubator-lab-ai",
@@ -81,7 +81,7 @@
       "rating": null,
       "project": null,
       "url": null,
-      "placeholder": true
+      "placeholder": false
     }
   ]
 }
