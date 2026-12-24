@@ -314,7 +314,8 @@
           "required": [
             "mp4",
             "poster",
-            "phonePoster"
+            "phonePoster",
+            "audio"
           ],
           "properties": {
             "mp4": {
@@ -324,6 +325,9 @@
               "type": "string"
             },
             "phonePoster": {
+              "type": "string"
+            },
+            "audio": {
               "type": "string"
             }
           }

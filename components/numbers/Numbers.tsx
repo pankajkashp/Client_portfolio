@@ -1,21 +1,32 @@
 import { Section } from "@/components/ui";
 import { site } from "@/lib/content";
-import { NumberRow } from "./NumberRow";
+import { ContactSheet, Globe, YearTrack } from "./backdrops";
+import { StatPanel } from "./StatPanel";
 
-const detail: Record<string, { per: number; note: string }> = {
-  projects: { per: 1, note: "1 frame = 1 project" },
-  years: { per: 12, note: "1 frame = 1 month" },
-  countries: { per: 1, note: "1 frame = 1 country" },
-};
+const stat = (id: string) => site.stats.find((s) => s.id === id && !s.placeholder);
 
-const rows = site.stats.filter((s) => !s.placeholder);
+const projects = stat("projects");
+const years = stat("years");
+const countries = stat("countries");
 
 export const Numbers = () => (
   <Section id="numbers" eyebrow="Track record" title={<>The numbers, <span className="accent">so far.</span></>}>
-    <ul className="border-b border-ink-line">
-      {rows.map((s) => (
-        <NumberRow key={s.id} stat={s} cells={s.value * (detail[s.id]?.per ?? 1)} note={detail[s.id]?.note ?? ""} />
-      ))}
+    <ul className="grid gap-3 md:grid-cols-12 md:grid-rows-2 md:gap-5">
+      {projects ? (
+        <StatPanel stat={projects} big className="min-h-[440px] md:col-span-8 md:row-span-2 md:min-h-[620px]">
+          <ContactSheet />
+        </StatPanel>
+      ) : null}
+      {years ? (
+        <StatPanel stat={years} className="min-h-[270px] md:col-span-4">
+          <YearTrack years={years.value} />
+        </StatPanel>
+      ) : null}
+      {countries ? (
+        <StatPanel stat={countries} className="min-h-[270px] md:col-span-4">
+          <Globe />
+        </StatPanel>
+      ) : null}
     </ul>
   </Section>
 );

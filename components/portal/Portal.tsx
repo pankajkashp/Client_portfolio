@@ -10,7 +10,7 @@ export const Portal = () => (
   <LetterPortal>
     <Image src={loop.phonePoster} alt="" fill sizes="100vw" className="object-cover object-[50%_30%] md:hidden" />
     <Image src={loop.poster} alt="" fill sizes="100vw" className="object-cover object-[50%_35%] max-md:hidden" />
-    <PortalLoop sources={{ mp4: loop.mp4 }} className="object-[50%_35%] max-md:hidden" />
+    <PortalLoop sources={{ mp4: loop.mp4 }} audio={loop.audio} className="object-[50%_35%] max-md:hidden" />
     <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,11,10,0.55),rgba(12,11,10,0.15)_35%,rgba(12,11,10,0.2)_60%,rgba(12,11,10,0.9))]" />
     <span className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_45%,rgba(12,11,10,0.75))]" />
     <span data-portal-reveal className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,11,10,0.9),rgba(12,11,10,0.65)_45%,transparent_80%)] opacity-0 motion-reduce:opacity-100" />

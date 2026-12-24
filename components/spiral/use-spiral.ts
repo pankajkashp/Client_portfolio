@@ -5,6 +5,8 @@ import { prefersReducedMotion } from "@/lib/env";
 
 const STEP = 36;
 const DRAG_PX = 210;
+const HOVER_PX = 340;
+const SETTLE_MS = 220;
 const ENTRY_TURNS = 6;
 
 const clamp = (v: number) => Math.min(Math.max(v, 0), 1);
@@ -18,6 +20,8 @@ export const useSpiral = (count: number) => {
   const raf = useRef(0);
   const last = useRef(0);
   const drag = useRef<{ x: number; from: number; lastX: number; at: number; speed: number; moved: boolean } | null>(null);
+  const hoverX = useRef<number | null>(null);
+  const settle = useRef(0);
   const dragged = useRef(false);
   const [front, setFront] = useState(0);
   const [near, setNear] = useState(false);
@@ -108,20 +112,43 @@ export const useSpiral = (count: number) => {
       load.disconnect();
       enter.disconnect();
       size.disconnect();
+      window.clearTimeout(settle.current);
       cancelAnimationFrame(raf.current);
       raf.current = 0;
     };
   }, [place, run]);
 
+  const snap = () => {
+    goal.current = Math.round(goal.current);
+    run();
+  };
+
+  const follow = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
+    const from = hoverX.current;
+    hoverX.current = e.clientX;
+    if (from === null) return;
+    goal.current -= (e.clientX - from) / HOVER_PX;
+    run();
+    window.clearTimeout(settle.current);
+    settle.current = window.setTimeout(snap, SETTLE_MS);
+  };
+
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return;
+    window.clearTimeout(settle.current);
+    hoverX.current = null;
     dragged.current = false;
     drag.current = { x: e.clientX, from: goal.current, lastX: e.clientX, at: e.timeStamp, speed: 0, moved: false };
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
+    if (drag.current && e.pointerType === "mouse" && e.buttons === 0) onPointerEnd();
     const d = drag.current;
-    if (!d) return;
+    if (!d) {
+      follow(e);
+      return;
+    }
     const dx = e.clientX - d.x;
     if (!d.moved && Math.abs(dx) > 5) {
       d.moved = true;
@@ -139,9 +166,17 @@ export const useSpiral = (count: number) => {
   const onPointerEnd = () => {
     const d = drag.current;
     drag.current = null;
-    if (!d?.moved) return;
+    if (!d) return;
+    if (!d.moved) {
+      snap();
+      return;
+    }
     goal.current = Math.round(goal.current - Math.max(-3, Math.min(3, d.speed * 1.2)));
     run();
+  };
+
+  const onPointerLeave = () => {
+    hoverX.current = null;
   };
 
   return {
@@ -152,6 +187,6 @@ export const useSpiral = (count: number) => {
     step,
     bring,
     wasDragged: () => dragged.current,
-    handlers: { onPointerDown, onPointerMove, onPointerUp: onPointerEnd, onPointerCancel: onPointerEnd },
+    handlers: { onPointerDown, onPointerMove, onPointerUp: onPointerEnd, onPointerCancel: onPointerEnd, onPointerLeave },
   };
 };

@@ -613,7 +613,7 @@ html[data-intro="skip"] #preloader {
   transition: transform 1.5s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--i) * 140ms);
 }
 
-.number-row[data-on="true"] .number-roll {
+.stat-panel[data-on="true"] .number-roll {
   transform: translateY(calc(var(--to) * -1em));
 }
 
@@ -623,25 +623,77 @@ html[data-intro="skip"] #preloader {
   transition: opacity 0.4s ease-out 1.3s, scale 0.4s ease-out 1.3s;
 }
 
-.number-row[data-on="true"] .number-plus {
+.stat-panel[data-on="true"] .number-plus {
   opacity: 1;
   scale: 1;
 }
 
-.number-cell {
+.stat-tick {
   transform: scaleY(0);
-  transform-origin: bottom;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--c) * 1300ms);
 }
 
-.number-row[data-on="true"] .number-cell {
+.stat-panel[data-on="true"] .stat-tick {
   transform: scaleY(1);
+}
+
+.stat-route {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s ease-in-out 0.2s;
+}
+
+.stat-panel[data-on="true"] .stat-route {
+  stroke-dashoffset: 0;
+}
+
+.stat-pin {
+  opacity: 0;
+  transition: opacity 0.3s ease-out calc(300ms + var(--i) * 500ms);
+}
+
+.stat-panel[data-on="true"] .stat-pin {
+  opacity: 1;
+}
+
+.sheet-col {
+  animation: sheet-slide 36s linear infinite paused;
+}
+
+.sheet-col-down {
+  animation-direction: reverse;
+}
+
+.stat-panel[data-on="true"] .sheet-col {
+  animation-play-state: running;
+}
+
+@keyframes sheet-slide {
+  to {
+    transform: translateY(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .number-roll,
   .number-plus,
-  .number-cell {
+  .stat-tick,
+  .stat-route,
+  .stat-pin {
     transition: none;
   }
+
+  .sheet-col {
+    animation: none;
+  }
+}
+
+.nav-link {
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 2px no-repeat;
+  transition: background-size 0.25s ease-out, color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link[aria-current] {
+  background-size: 100% 2px;
 }

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ClickSound } from "@/components/shell/ClickSound";
 import { Cursor } from "@/components/shell/Cursor";
 import { ScreenFx } from "@/components/shell/ScreenFx";
 import { SkipLink } from "@/components/shell/SkipLink";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <ScreenFx />
         <Cursor />
+        <ClickSound />
         <SmoothScroll />
       </body>
     </html>

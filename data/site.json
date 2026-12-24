@@ -15,15 +15,15 @@
     {
       "id": "projects",
       "label": "Projects delivered",
-      "value": 40,
+      "value": 100,
       "suffix": "+",
       "placeholder": false
     },
     {
       "id": "years",
-      "label": "Years cutting",
-      "value": 2,
-      "suffix": "",
+      "label": "Years of experience",
+      "value": 3,
+      "suffix": "+",
       "placeholder": false
     },
     {
@@ -36,7 +36,7 @@
   ],
   "bio": [
     "I'm Piyush, a video editor and AI video maker based in Noida, India.",
-    "For two years I've cut reels, ads, motion pieces and short films for brands and creators in India and the US.",
+    "For over three years I've cut reels, ads, motion pieces and short films for brands and creators in India and the US.",
     "I edit for the feeling first: the pace, the sound, the one frame people remember.",
     "I work remotely across time zones, from first brief to files ready to post."
   ],
@@ -113,6 +113,7 @@
   "loops": {
     "portal": {
       "mp4": "/loops/portal-intro.mp4",
+      "audio": "/loops/portal-intro.m4a",
       "poster": "/loops/portal-intro.webp",
       "phonePoster": "/posters/microdrama-b-1280.webp"
     }

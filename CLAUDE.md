@@ -30,7 +30,7 @@ A vintage film-studio world, dark. 3D is a mix, not the whole site:
 0. Preloader
 1. Hero (full-width studio photo of Piyush, client supplied, headline on the dark left side, clickable film strip, no video, no 3D (client request, 2026-12-23))
 2. Letter portal (POTENTIAL; video on tablet and desktop, still frame on phones)
-3. Numbers (projects, years, countries: rolling digits and one frame per unit, no video (client request, 2026-12-24))
+3. Numbers (100+ projects, 3+ years, 4+ countries: one big panel over a moving sheet of real posters, two small panels, no video (client request, 2026-12-25))
 4. Worked with (client name plates, trust strip)
 5. Tools tunnel ("Tools in. Story out.", generic editing tools, no software names), then Selected Work (tabs, grid, case-study modal)
 6. What clients say (paper band, only confirmed client words ship)

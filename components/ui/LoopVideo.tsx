@@ -3,13 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { connection, prefersReducedMotion, whenIdle } from "@/lib/env";
+import { playLoopAudio } from "@/lib/loop-audio";
+import { useSoundOn } from "@/lib/sound-pref";
 import { canAutoPreview, videoController, type VideoSources } from "@/lib/video-controller";
 
-type LoopVideoProps = { id: string; sources: VideoSources; className?: string; desktopOnly?: boolean; active?: boolean };
+type LoopVideoProps = { id: string; sources: VideoSources; className?: string; desktopOnly?: boolean; active?: boolean; audio?: string };
 
-export const LoopVideo = ({ id, sources, className, desktopOnly = false, active = true }: LoopVideoProps) => {
+export const LoopVideo = ({ id, sources, className, desktopOnly = false, active = true, audio }: LoopVideoProps) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const sound = useSoundOn();
+
+  useEffect(() => {
+    if (!audio || !sound || !playing || !ref.current) return;
+    return playLoopAudio(audio, ref.current);
+  }, [audio, sound, playing]);
 
   useEffect(() => {
     const el = ref.current;

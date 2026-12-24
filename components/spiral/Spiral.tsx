@@ -23,7 +23,7 @@ export const Spiral = () => (
           Pick a frame, <span className="accent">any frame.</span>
         </h2>
       </div>
-      <Label className="hidden md:inline">Drag to spin · Click to play</Label>
+      <Label className="hidden md:inline">Move to spin · Click to play</Label>
     </Container>
     <SpiralGallery frames={frames} />
   </section>
