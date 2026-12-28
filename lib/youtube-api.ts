@@ -32,7 +32,9 @@ declare global {
   }
 }
 
-export const YT_STATE = { ENDED: 0, PLAYING: 1, PAUSED: 2 } as const;
+export const YT_STATE = { ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3 } as const;
+
+const API_LIMIT_MS = 10000;
 
 let loading: Promise<YTNamespace> | null = null;
 
@@ -42,14 +44,21 @@ export const loadYouTube = (): Promise<YTNamespace> => {
     const prev = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
       prev?.();
+      window.clearTimeout(limit);
       if (window.YT) resolve(window.YT);
     };
     const s = document.createElement("script");
     s.src = "https://www.youtube.com/iframe_api";
     s.async = true;
-    s.onerror = () => {
+    const fail = () => {
       loading = null;
+      s.remove();
       reject(new Error("youtube api failed"));
+    };
+    const limit = window.setTimeout(fail, API_LIMIT_MS);
+    s.onerror = () => {
+      window.clearTimeout(limit);
+      fail();
     };
     document.head.appendChild(s);
   });

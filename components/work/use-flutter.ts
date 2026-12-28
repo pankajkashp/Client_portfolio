@@ -7,11 +7,11 @@ import { getLenis } from "@/lib/lenis";
 
 const MAX = 3;
 
-export const useFlutter = <T extends HTMLElement>() => {
+export const useFlutter = <T extends HTMLElement>(active = true) => {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el || !active || prefersReducedMotion()) return;
     let value = 0;
     let speed = 0;
     let last = "";
@@ -31,13 +31,17 @@ export const useFlutter = <T extends HTMLElement>() => {
     let remove = () => {};
     void loadGsap().then((gsap) => {
       if (!alive) return;
-      gsap.ticker.add(tick);
-      remove = () => gsap.ticker.remove(tick);
+      const io = new IntersectionObserver(([e]) => (e.isIntersecting ? gsap.ticker.add(tick) : gsap.ticker.remove(tick)));
+      io.observe(el);
+      remove = () => {
+        io.disconnect();
+        gsap.ticker.remove(tick);
+      };
     });
     return () => {
       alive = false;
       remove();
     };
-  }, []);
+  }, [active]);
   return ref;
 };

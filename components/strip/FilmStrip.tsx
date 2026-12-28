@@ -12,6 +12,11 @@ const Sprockets = () => (
   />
 );
 
+const sizes = {
+  slim: { wide: "(min-width: 768px) 228px, 185px", tall: "(min-width: 768px) 72px, 59px" },
+  full: { wide: "(min-width: 768px) 320px, 214px", tall: "(min-width: 768px) 102px, 68px" },
+};
+
 export const FilmStrip = ({ label = "More work", slim = false, className }: { label?: string; slim?: boolean; className?: string }) => {
   const frames = [...projects, ...projects];
   return (
@@ -27,7 +32,7 @@ export const FilmStrip = ({ label = "More work", slim = false, className }: { la
             className={cn("block shrink-0", slim ? "h-[104px] md:h-[128px]" : "h-[120px] md:h-[180px]")}
             aria-label={i < projects.length ? `${p.title}, ${p.year}` : undefined}
           >
-            <Poster seed={p.order} aspect={p.aspect} src={posterFor(p)} sizes={p.aspect === "16:9" ? "228px" : "73px"} frame={String(p.order).padStart(2, "0")} className="h-full" />
+            <Poster seed={p.order} aspect={p.aspect} src={posterFor(p)} sizes={sizes[slim ? "slim" : "full"][p.aspect === "16:9" ? "wide" : "tall"]} frame={String(p.order).padStart(2, "0")} className="h-full" />
           </Link>
         ))}
       </div>

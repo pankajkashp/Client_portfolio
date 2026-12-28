@@ -11,11 +11,12 @@ export const HeroPortrait = ({ photo, className }: { photo: HeroPhoto; className
         <Image
           src={photo.src}
           alt={photo.alt}
-          fill
+          width={1920}
+          height={1080}
           unoptimized
           loading="eager"
           fetchPriority="high"
-          className="object-cover object-[50%_20%]"
+          className="absolute inset-0 size-full object-cover object-[50%_20%]"
         />
       </picture>
     </div>

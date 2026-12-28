@@ -10,6 +10,11 @@ import { Control, FPS } from "./controls";
 
 type YouTubePlayerProps = { id: string; videoId: string; title: string; poster?: string; className?: string; compact?: boolean };
 
+const MUTE_AFTER_MS = 2000;
+const STALLED_MS = 700;
+const RETRY_AFTER_MS = 10000;
+const RETRIES = 1;
+
 const safe = (fn: () => void) => {
   try {
     fn();
@@ -27,15 +32,35 @@ export const YouTubePlayer = ({ id, videoId, title, poster, className, compact =
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const host = mount.current;
     if (!host) return;
     let alive = true;
-    let poll = 0;
+    let moved = false;
+    let muteTimer = 0;
+    let retryTimer = 0;
+    const giveUp = () => {
+      if (!alive) return;
+      if (attempt < RETRIES) setAttempt(attempt + 1);
+      else setError(true);
+    };
+    const playMuted = (p: YTPlayer, wait: number) => {
+      window.clearTimeout(muteTimer);
+      muteTimer = window.setTimeout(() => {
+        if (moved || !alive) return;
+        safe(() => {
+          p.mute();
+          p.playVideo();
+          setMuted(true);
+        });
+      }, wait);
+    };
     const target = document.createElement("div");
     host.appendChild(target);
     const stop = () => safe(() => player.current?.pauseVideo());
+    retryTimer = window.setTimeout(() => !moved && giveUp(), RETRY_AFTER_MS);
     loadYouTube()
       .then((YT) => {
         if (!alive) return;
@@ -50,42 +75,59 @@ export const YouTubePlayer = ({ id, videoId, title, poster, className, compact =
               setDuration(e.target.getDuration());
               videoController.claim(id, stop);
               e.target.playVideo();
+              playMuted(e.target, MUTE_AFTER_MS);
             },
             onStateChange: (e) => {
+              if (!alive) return;
               const on = e.data === YT_STATE.PLAYING;
+              if (on || e.data === YT_STATE.BUFFERING) window.clearTimeout(muteTimer);
+              else if (!moved && player.current) playMuted(e.target, STALLED_MS);
               setPlaying(on);
               setEnded(e.data === YT_STATE.ENDED);
               if (on) {
+                moved = true;
+                setError(false);
                 setStarted(true);
                 setDuration(e.target.getDuration());
                 if (videoController.activeId() !== id) videoController.claim(id, stop);
               }
             },
-            onError: () => setError(true),
+            onError: giveUp,
           },
         });
-        poll = window.setInterval(() => {
-          const p = player.current;
-          if (!p) return;
-          safe(() => {
-            setTime(p.getCurrentTime());
-            setMuted(p.isMuted());
-          });
-        }, 250);
       })
-      .catch(() => setError(true));
+      .catch(giveUp);
     return () => {
       alive = false;
-      window.clearInterval(poll);
+      window.clearTimeout(muteTimer);
+      window.clearTimeout(retryTimer);
       videoController.release(id);
       safe(() => player.current?.destroy());
       player.current = null;
       host.replaceChildren();
     };
-  }, [id, videoId]);
+  }, [id, videoId, attempt]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const poll = window.setInterval(() => {
+      const p = player.current;
+      if (!p) return;
+      safe(() => {
+        setTime(p.getCurrentTime());
+        setMuted(p.isMuted());
+      });
+    }, 250);
+    return () => window.clearInterval(poll);
+  }, [playing]);
 
   const toggle = () => {
     const p = player.current;
+    if (error) {
+      setError(false);
+      setAttempt((n) => n + 1);
+      return;
+    }
     if (!p) return;
     if (playing) p.pauseVideo();
     else {

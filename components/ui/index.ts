@@ -9,7 +9,6 @@ export { Section } from "./Section";
 export { Slate } from "./Slate";
 export { Tag } from "./Tag";
 export { Timecode } from "./Timecode";
-export { TimecodeClock } from "./TimecodeClock";
 export { Grain } from "./Grain";
 export { Icon } from "./Icon";
 export { Monogram } from "./Monogram";

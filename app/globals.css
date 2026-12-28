@@ -163,19 +163,19 @@
 
 @keyframes grain {
   0% {
-    background-position: 0 0;
+    transform: translate3d(0, 0, 0);
   }
   25% {
-    background-position: -37px 21px;
+    transform: translate3d(-37px, 21px, 0);
   }
   50% {
-    background-position: 53px -44px;
+    transform: translate3d(53px, -44px, 0);
   }
   75% {
-    background-position: -18px 67px;
+    transform: translate3d(-18px, 67px, 0);
   }
   100% {
-    background-position: 0 0;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -223,9 +223,13 @@ html[data-intro="skip"] #preloader {
 }
 
 @keyframes preloader-out {
-  to {
+  99% {
     opacity: 0;
-    visibility: hidden;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
   }
 }
 
@@ -339,16 +343,8 @@ html[data-intro="skip"] #preloader {
 }
 
 @keyframes backdrop-in {
-  0% {
-    visibility: hidden;
+  from {
     opacity: 0;
-  }
-  1% {
-    visibility: visible;
-  }
-  100% {
-    visibility: visible;
-    opacity: 1;
   }
 }
 
@@ -598,7 +594,10 @@ html[data-intro="skip"] #preloader {
 }
 
 .scroll-head {
-  left: calc(var(--p) * 100%);
+  transform: translateX(calc(var(--p) * 100%));
+}
+
+.scroll-tag {
   transform: translateX(calc(var(--p) * -100%));
 }
 

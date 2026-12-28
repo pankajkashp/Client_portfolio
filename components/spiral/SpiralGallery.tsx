@@ -45,12 +45,12 @@ export const SpiralGallery = ({ frames }: { frames: SpiralFrame[] }) => {
               }}
               onClick={() => pick(i)}
               className={cn(
-                "absolute border bg-ink p-1.5 opacity-0 transition-[border-color] duration-200",
-                i === front ? "border-brass" : "border-paper/20",
+                "absolute border border-paper/20 bg-ink p-1.5 opacity-0 will-change-transform",
                 f.aspect === "9:16" ? "w-[130px] md:w-[176px]" : "w-[230px] md:w-[340px]",
               )}
             >
-              <Poster seed={f.seed} aspect={f.aspect} src={near ? f.poster : null} eager sizes="340px" className="pointer-events-none" />
+              <Poster seed={f.seed} aspect={f.aspect} src={near ? f.poster : null} eager sizes={f.aspect === "9:16" ? "(min-width: 768px) 176px, 130px" : "(min-width: 768px) 340px, 230px"} className="pointer-events-none" />
+              <span className={cn("pointer-events-none absolute -inset-px border border-brass transition-opacity duration-200", i === front ? "opacity-100" : "opacity-0")} />
             </div>
           ))}
         </div>

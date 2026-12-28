@@ -36,6 +36,7 @@
     "shoot:rooms": "node scripts/shoot-rooms.mjs",
     "shoot:dive": "node scripts/shoot-dive.mjs",
     "doors": "node scripts/make-doors.mjs",
+    "thumbs": "node scripts/make-thumbs.mjs",
     "yt": "node scripts/youtube-sync.mjs"
   },
   "dependencies": {

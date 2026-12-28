@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ScaledFrame } from "@/components/canvas/ScaledFrame";
-import { Container, Label, RecDot, TimecodeClock } from "@/components/ui";
+import { Container, Label, RecDot, Timecode } from "@/components/ui";
 import { canvasFrames } from "@/lib/canvas-frames";
 
 export const metadata: Metadata = { title: "Design canvas", robots: { index: false, follow: false } };
@@ -21,7 +21,7 @@ export default function CanvasPage() {
         <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
           <span className="flex items-center gap-3">
             <RecDot />
-            <TimecodeClock className="text-label" />
+            <Timecode frames={0} className="text-label" />
           </span>
           <Label>Design canvas · Phase 3 · desktop 1440 / mobile 390 · static</Label>
         </Container>

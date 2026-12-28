@@ -1,71 +1,54 @@
 "use client";
 
-import { useState } from "react";
-import { Button } from "@/components/ui";
-import { cn } from "@/lib/cn";
+import { useMemo, useRef } from "react";
 import { categories, categoryLabels } from "@/lib/content";
-import type { Project } from "@/lib/types";
+import type { Category, Project } from "@/lib/types";
 import { CaseModal } from "./CaseModal";
-import { LeadCard } from "./LeadCard";
-import { ProjectCard } from "./ProjectCard";
-import { useFlutter } from "./use-flutter";
+import { CategoryPanel } from "./CategoryPanel";
+import { useWarm } from "./use-warm";
 import { CategoryTabs, FormatTabs, formatOf, type Format } from "./WorkTabs";
 import { setWorkParams, useWorkParams } from "./work-url";
 
-const PAGE = 12;
+type Panel = { key: string; cat: Category; format: Format | null; items: Project[] };
 
-const Shelf = ({ items, className }: { items: Project[]; className: string }) => {
-  const list = useFlutter<HTMLUListElement>();
-  if (!items.length) return null;
-  return (
-    <ul ref={list} className={cn("grid gap-3 md:gap-5", className)}>
-      {items.map((p) => (
-        <li key={p.id} className="origin-center [transform:skewY(var(--flutter,0deg))] motion-reduce:transform-none">
-          <ProjectCard project={p} />
-        </li>
-      ))}
-    </ul>
-  );
+const panelsFor = (projects: Project[], cat: Category): Panel[] => {
+  const items = projects.filter((p) => p.category === cat);
+  const short = items.filter((p) => formatOf(p) === "short");
+  const long = items.filter((p) => formatOf(p) === "long");
+  if (!short.length || !long.length) return [{ key: cat, cat, format: null, items }];
+  return [
+    { key: `${cat}-short`, cat, format: "short", items: short },
+    { key: `${cat}-long`, cat, format: "long", items: long },
+  ];
 };
 
+const pick = (next: { cat?: string; format: string | null }) => setWorkParams({ ...next, p: null });
+
 export const WorkReel = ({ projects }: { projects: Project[] }) => {
+  const root = useRef<HTMLDivElement>(null);
+  const warm = useWarm(root);
   const params = useWorkParams();
-  const [shown, setShown] = useState(PAGE);
-  const used = categories.filter((c) => projects.some((p) => p.category === c));
+  const used = useMemo(() => categories.filter((c) => projects.some((p) => p.category === c)), [projects]);
+  const panels = useMemo(() => used.flatMap((c) => panelsFor(projects, c)), [projects, used]);
   const cat = used.find((c) => c === params.cat) ?? used[0];
-  const inCat = projects.filter((p) => p.category === cat);
-  const counts = { short: inCat.filter((p) => formatOf(p) === "short").length, long: inCat.filter((p) => formatOf(p) === "long").length };
-  const split = counts.short > 0 && counts.long > 0;
+  const mine = panels.filter((p) => p.cat === cat);
+  const split = mine.length > 1;
   const format: Format = params.format === "long" ? "long" : "short";
-  const filtered = split ? inCat.filter((p) => formatOf(p) === format) : inCat;
-  const visible = filtered.slice(0, shown);
-  const lead = filtered.length === 1 && formatOf(filtered[0]) === "long" ? filtered[0] : null;
-  const tall = filtered.some((p) => formatOf(p) === "short");
+  const active = split ? mine.find((p) => p.format === format) : mine[0];
   const open = projects.find((p) => p.id === params.p) ?? null;
 
-  const pick = (next: { cat?: string; format: string | null }) => {
-    setShown(PAGE);
-    setWorkParams({ ...next, p: null });
-  };
-
   return (
-    <div className="grid gap-8">
-      <CategoryTabs used={used} projects={projects} active={cat} onPick={(c) => pick({ cat: c, format: null })} />
-      {split ? <FormatTabs counts={counts} active={format} onPick={(f) => pick({ format: f })} /> : null}
+    <div ref={root} className="grid gap-8">
+      <CategoryTabs used={used} projects={projects} active={cat} eager={warm} onPick={(c) => pick({ cat: c, format: null })} />
+      {split ? <FormatTabs counts={{ short: mine[0].items.length, long: mine[1].items.length }} active={format} onPick={(f) => pick({ format: f })} /> : null}
 
       <p className="sr-only" aria-live="polite">
-        {filtered.length} {categoryLabels[cat]} videos shown
+        {active?.items.length ?? 0} {categoryLabels[cat]} videos shown
       </p>
 
-      {lead ? <LeadCard key={lead.id} project={lead} /> : <Shelf key={`${cat}-${format}`} items={visible} className={tall ? "grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2"} />}
-
-      {filtered.length > shown ? (
-        <div className="flex justify-center">
-          <Button variant="ghost" onClick={() => setShown((n) => n + PAGE)}>
-            Load more · {filtered.length - shown}
-          </Button>
-        </div>
-      ) : null}
+      {panels.map((p) => (
+        <CategoryPanel key={p.key} items={p.items} active={p === active} warm={warm} />
+      ))}
 
       <CaseModal project={open} projects={projects} />
     </div>

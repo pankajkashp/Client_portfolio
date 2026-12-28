@@ -15,6 +15,7 @@ const mod = (v: number, n: number) => ((v % n) + n) % n;
 export const useSpiral = (count: number) => {
   const stage = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
+  const wide = useRef(0);
   const pos = useRef(0);
   const goal = useRef(0);
   const raf = useRef(0);
@@ -27,7 +28,7 @@ export const useSpiral = (count: number) => {
   const [near, setNear] = useState(false);
 
   const place = useCallback(() => {
-    const width = stage.current?.clientWidth ?? 0;
+    const width = wide.current;
     if (!width) return;
     const small = width < 768;
     const radius = small ? width * 0.52 : Math.min(width * 0.44, 640);
@@ -85,6 +86,7 @@ export const useSpiral = (count: number) => {
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
+    wide.current = el.clientWidth;
     if (!prefersReducedMotion()) pos.current = goal.current - ENTRY_TURNS;
     goal.current = Math.round(goal.current);
     place();
@@ -104,7 +106,10 @@ export const useSpiral = (count: number) => {
       },
       { threshold: 0.35 },
     );
-    const size = new ResizeObserver(place);
+    const size = new ResizeObserver(() => {
+      wide.current = el.clientWidth;
+      place();
+    });
     load.observe(el);
     enter.observe(el);
     size.observe(el);

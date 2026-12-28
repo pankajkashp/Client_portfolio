@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button, Monogram, RecDot, SoundToggle, TimecodeClock } from "@/components/ui";
+import { Button, Monogram, SoundToggle } from "@/components/ui";
 import { MobileLinks, NavLinks } from "./NavLinks";
 import { ScrollScale } from "./ScrollScale";
 
@@ -7,15 +7,9 @@ export const Nav = ({ base = "" }: { base?: string }) => (
   <>
     <header className="fixed inset-x-0 top-0 z-40 border-b border-ink-line bg-ink/92">
       <div className="mx-auto flex h-16 max-w-(--container) items-center justify-between gap-6 px-(--gutter) md:h-18">
-        <div className="flex items-center gap-4">
-          <Link href="/" aria-label="Piyush Upadhyay, home">
-            <Monogram className="size-10" />
-          </Link>
-          <span className="flex items-center gap-2 md:hidden lg:flex">
-            <RecDot />
-            <TimecodeClock className="text-label text-paper-dim" />
-          </span>
-        </div>
+        <Link href="/" aria-label="PU, Piyush Upadhyay, home">
+          <Monogram className="size-10" />
+        </Link>
         <nav aria-label="Primary" className="hidden items-center gap-6 whitespace-nowrap md:flex lg:gap-8">
           <NavLinks base={base} />
           <SoundToggle />

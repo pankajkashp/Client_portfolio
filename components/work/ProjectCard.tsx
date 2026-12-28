@@ -22,7 +22,7 @@ const untilt = (e: React.PointerEvent<HTMLElement>) => {
   e.currentTarget.style.setProperty("--rx", "0deg");
 };
 
-export const ProjectCard = ({ project, bare = false }: { project: Project; bare?: boolean }) => {
+export const ProjectCard = ({ project, bare = false, eager = false }: { project: Project; bare?: boolean; eager?: boolean }) => {
   const preview = previewFor(project);
   const poster = posterFor(project);
   const { on, playing, card, video, start, stop } = usePreview(`card-${project.id}`, preview);
@@ -50,7 +50,7 @@ export const ProjectCard = ({ project, bare = false }: { project: Project; bare?
           onBlur={stop}
           className="relative block transition-transform duration-300 ease-out [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] motion-reduce:transform-none"
         >
-          <Poster seed={project.order} aspect={project.aspect} src={poster} frame={String(project.order).padStart(2, "0")} label={playing ? "Preview" : undefined} sizes={bare ? "(min-width: 768px) 62vw, 100vw" : project.aspect === "16:9" ? "(min-width: 640px) 48vw, 100vw" : "(min-width: 1024px) 24vw, 50vw"} />
+          <Poster eager={eager} sync={eager} seed={project.order} aspect={project.aspect} src={poster} frame={String(project.order).padStart(2, "0")} label={playing ? "Preview" : undefined} sizes={bare ? "(min-width: 768px) 62vw, 100vw" : project.aspect === "16:9" ? "(min-width: 1440px) 660px, (min-width: 640px) 47vw, calc(100vw - 56px)" : "(min-width: 1440px) 320px, (min-width: 1024px) 22vw, calc(50vw - 36px)"} />
           {on && preview ? (
             <video
               ref={video}

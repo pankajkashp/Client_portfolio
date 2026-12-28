@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Button, Container, FilmFrame, Label, Marquee, RecDot, Slate, Tag, Timecode, TimecodeClock } from "@/components/ui";
+import { Button, Container, FilmFrame, Label, Marquee, RecDot, Slate, Tag, Timecode } from "@/components/ui";
 import { ColorSwatches } from "@/components/styleguide/ColorSwatches";
 import { ContrastTable } from "@/components/styleguide/ContrastTable";
 import { FieldStates } from "@/components/styleguide/FieldStates";
@@ -29,7 +29,7 @@ export default function StyleguidePage() {
         <Container className="flex flex-wrap items-center justify-between gap-4 py-5">
           <div className="flex items-center gap-4">
             <RecDot />
-            <TimecodeClock className="text-label text-paper" />
+            <Timecode frames={0} className="text-label text-paper" />
           </div>
           <Label>Design system · v1 · Phase 2</Label>
         </Container>
@@ -116,7 +116,7 @@ export default function StyleguidePage() {
           </div>
           <div className="grid gap-2">
             <Label>Live clock</Label>
-            <TimecodeClock className="text-h3" />
+            <Timecode frames={0} className="text-h3" />
           </div>
         </div>
       </Specimen>

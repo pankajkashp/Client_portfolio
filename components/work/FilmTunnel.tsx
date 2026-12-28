@@ -39,12 +39,15 @@ export const FilmTunnel = ({ frames }: { frames: TunnelFrame[] }) => {
     if (!w || !r || !t) return;
     const tools = [...t.querySelectorAll<HTMLElement>("[data-tool]")];
     let raf = 0;
+    let prev = -1;
     const read = () => {
       raf = 0;
       if (w.offsetParent === null) return;
       const box = w.getBoundingClientRect();
       const total = box.height - window.innerHeight;
       const p = total > 0 ? Math.min(Math.max(-box.top / total, 0), 1) : 0;
+      if (p === prev) return;
+      prev = p;
       r.style.transform = `translate3d(0,0,${(p * travel).toFixed(1)}px) rotateZ(${(p * 24).toFixed(2)}deg)`;
       t.style.opacity = String(Math.min(Math.max((p - 0.35) / 0.25, 0), 1));
       t.style.transform = `scale(${(0.9 + p * 0.1).toFixed(3)})`;

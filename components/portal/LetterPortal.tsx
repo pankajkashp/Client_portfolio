@@ -74,6 +74,10 @@ export const LetterPortal = ({ children }: { children: React.ReactNode }) => {
       raf = 0;
       if (!f || !live) return;
       const goal = target();
+      if (goal === shown) {
+        last = 0;
+        return;
+      }
       const dt = last ? Math.min(now - last, 64) : 16;
       last = now;
       shown = shown < 0 ? goal : shown + (goal - shown) * (1 - Math.exp(-dt / 140));
@@ -114,6 +118,7 @@ export const LetterPortal = ({ children }: { children: React.ReactNode }) => {
     };
     const relayout = () => {
       f = layout();
+      shown = -1;
       onScroll();
     };
 

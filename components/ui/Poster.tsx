@@ -12,8 +12,11 @@ type PosterProps = {
   sizes?: string;
   priority?: boolean;
   eager?: boolean;
+  sync?: boolean;
   className?: string;
 };
+
+const dims: Record<Aspect, [number, number]> = { "16:9": [1280, 720], "9:16": [720, 1280], "1:1": [1280, 1280] };
 
 const ratios: Record<Aspect, string> = { "16:9": "16 / 9", "9:16": "9 / 16", "1:1": "1 / 1" };
 
@@ -43,7 +46,7 @@ const Motif = ({ kind }: { kind: number }) => {
   return <span className="absolute inset-x-0 top-[58%] h-px bg-paper/25" />;
 };
 
-export const Poster = ({ seed, aspect, label, frame, src, sizes = "(min-width: 768px) 33vw, 100vw", priority = false, eager = false, className }: PosterProps) => {
+export const Poster = ({ seed, aspect, label, frame, src, sizes = "(min-width: 768px) 33vw, 100vw", priority = false, eager = false, sync = false, className }: PosterProps) => {
   const light = lights[seed % lights.length];
   return (
     <div className={cn("relative overflow-hidden bg-ink-raised", className)} style={{ aspectRatio: ratios[aspect] }}>
@@ -51,11 +54,13 @@ export const Poster = ({ seed, aspect, label, frame, src, sizes = "(min-width: 7
         <Image
           src={src.w1280}
           alt={src.alt}
-          fill
+          width={dims[aspect][0]}
+          height={dims[aspect][1]}
+          decoding={sync ? "sync" : "async"}
           sizes={sizes}
           priority={priority}
           loading={priority ? undefined : eager ? "eager" : "lazy"}
-          className="object-cover"
+          className="absolute inset-0 size-full object-cover"
         />
       ) : (
         <div aria-hidden="true" className="absolute inset-0">

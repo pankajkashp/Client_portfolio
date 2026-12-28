@@ -118,3 +118,10 @@ If a phase breaks its row: fix first, report the number, then stop.
 - [ ] iPhone Safari and low-end Android checked
 - [ ] OG image, meta, sitemap, robots, JSON-LD present
 - [ ] No placeholder content in production
+
+## Thumbnails (2026-12-29)
+
+- `npm run thumbs` makes 96, 160, 240, 320, 480 and 960 px WebP files from every `public/posters/*-1280.webp`. Run it after adding a poster.
+- `lib/image-loader.ts` picks the file by width. The width list must match `next.config.ts`.
+- All category panels stay mounted. Their posters load in the background (`components/work/use-warm.ts`), so tabs switch with no request.
+- Posters are cached for 30 days (`public/_headers`). To replace a poster, use a new file name.

@@ -13,7 +13,7 @@ export const ContactSheet = () => (
         <div key={c} className={cn("sheet-col grid content-start", c % 2 === 1 && "sheet-col-down", c === 3 && "max-md:hidden")}>
           {[...col, ...col].map((p, i) => (
             <div key={i} className="pb-2 md:pb-3">
-              <Poster seed={p.order} aspect="9:16" src={posterFor(p)} sizes="220px" />
+              <Poster seed={p.order} aspect="9:16" src={posterFor(p)} sizes="(min-width: 768px) 220px, 34vw" />
             </div>
           ))}
         </div>

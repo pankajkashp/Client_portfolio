@@ -1,8 +1,6 @@
 import { site } from "./content";
 
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? (vercelHost ? `https://${vercelHost}` : "http://localhost:3000")).replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://piyushupadhyay.me").replace(/\/$/, "");
 
 export const description = "Turning potential into brands. Piyush Upadhyay is a video editor and AI video maker in Noida, India, cutting reels, ads, motion graphics and short films for brands worldwide.";
 

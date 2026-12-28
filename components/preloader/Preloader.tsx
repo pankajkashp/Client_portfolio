@@ -9,6 +9,10 @@ const C = 2 * Math.PI * 88;
 const MIN = 1.8;
 const MAX = 3.0;
 
+const focusHero = () => {
+  document.getElementById("hero")?.animate([{ filter: "blur(10px)", transform: "scale(1.03)" }, { filter: "blur(0px)", transform: "none" }], { duration: 800, easing: "cubic-bezier(0.215, 0.61, 0.355, 1)" });
+};
+
 const finish = () => {
   document.documentElement.classList.remove("intro-lock");
 };
@@ -71,8 +75,8 @@ export const Preloader = () => {
         .addLabel("clap", "hold+=0.46")
         .fromTo(q("[data-flash]"), { opacity: 0 }, { opacity: 0.9, duration: 0.05, ease: "none" }, "clap")
         .to(q("[data-flash]"), { opacity: 0, duration: 0.3 }, "clap+=0.05")
-        .to(el, { autoAlpha: 0, duration: 0.35, ease: "power1.inOut" }, "clap+=0.08")
-        .fromTo("#hero", { filter: "blur(10px)", scale: 1.03 }, { filter: "blur(0px)", scale: 1, duration: 0.8, ease: "power3.out", clearProps: "filter,transform" }, "clap+=0.05");
+        .to(el, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, "clap+=0.08")
+        .call(focusHero, [], "clap+=0.05");
       kill = () => t.kill();
     };
     void loadGsap().then((gsap) => {
