@@ -15,6 +15,9 @@ const focusHero = () => {
 
 const finish = () => {
   document.documentElement.classList.remove("intro-lock");
+  try {
+    sessionStorage.setItem("pu-intro", "skip");
+  } catch {}
 };
 
 export const Preloader = () => {
