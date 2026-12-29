@@ -83,7 +83,13 @@ export const Preloader = () => {
       kill = () => t.kill();
     };
     void loadGsap().then((gsap) => {
-      if (alive) run(gsap);
+      if (!alive) return;
+      if (document.documentElement.dataset.intro === "skip") {
+        finish();
+        setDone(true);
+        return;
+      }
+      run(gsap);
     });
     return () => {
       alive = false;
